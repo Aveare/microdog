@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroDuck 总线舵机 使用说明书</title>
+<style>
+body{max-width:980px;margin:0 auto;padding:28px 20px 80px;
+ font:15px/1.75 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;color:#222}
+h1{font-size:28px;border-bottom:3px solid #1f6feb;padding-bottom:10px}
+h2{font-size:22px;margin-top:34px;border-left:5px solid #1f6feb;padding-left:10px}
+h3{font-size:17px;margin-top:24px;color:#1a4d8f}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d7dde3;padding:6px 9px;vertical-align:top}
+th{background:#f2f6fb;text-align:left;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbfc}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:13px;
+ font-family:Menlo,Consolas,monospace}
+pre{background:#0f1115;color:#d7e2ea;padding:12px;border-radius:8px;overflow:auto;
+ font:13px/1.6 Menlo,Consolas,monospace}
+pre code{background:none;color:inherit;padding:0}
+blockquote{margin:10px 0;padding:8px 14px;background:#fff8e6;border-left:4px solid #e8a33d;
+ color:#5a4108}
+hr{border:0;border-top:1px solid #e3e6ea;margin:26px 0}
+#toc{background:#f7f9fb;border:1px solid #e3e6ea;border-radius:8px;padding:10px 18px;margin:18px 0}
+#toc a{display:inline-block;margin-right:14px;color:#1a4d8f;text-decoration:none}
+</style></head>
+<body>
+<div id="toc">目录：<a href="#s0">1. 产品概述</a><a href="#s1">2. 产品参数</a><a href="#s2">3. 接口定义</a><a href="#s3">4. 上位机使用说明</a><a href="#s4">5. 烧录固件</a><a href="#s5">6. 通信协议（SCS 兼容）</a><a href="#s6">7. 舵机内存表（控制表）</a><a href="#s7">8. 常见问题</a><a href="#s8">9. 附录：常用脚本速查</a></div>
+<h1 id="s0">MicroDuck 总线舵机 使用说明书</h1>
+<p>适用固件：<b>v8.04_dbg</b>（app@<code>0x0C00</code> + bootloader@<code>0x0000</code>）　|　文档版本：2026-10-11</p>
+<blockquote>本舵机<b>兼容飞特 SCS 系列协议</b>（帧格式、指令集、控制表地址都和飞特一致），</blockquote>
+<blockquote>可以直接用飞特的驱动器/上位机发指令；同时我们做了几处增强：</blockquote>
+<blockquote>力控（电流估计 / 力矩模式 / 重力前馈 / 碰撞检测）、状态 LED、</blockquote>
+<blockquote><b>上电目标位置可设</b>（默认不归中）、以及一个图形上位机（调试 + 总线总览 + 烧录）。</blockquote>
+<p><b>参考飞特官方文档</b>（本说明书的协议章/内存表章按其格式编写）：</p>
+<ul>
+<li>《SCS通信协议》 &lt;http://doc.feetech.cn/#/f?q=2506ba160b93&gt;</li>
+<li>《SCSCL舵机内存表手册》 &lt;http://doc.feetech.cn/#/f?q=2506a01d4bf3&gt;</li>
+</ul>
+<hr>
+<h2 id="s0">1. 产品概述</h2>
+<table>
+<thead><tr>
+<th>项目</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>型号</td><td>MicroDuck 总线舵机（自研固件）</td></tr>
+<tr><td>控制方式</td><td>半双工<b>单总线</b> TTL，飞特 SCS 协议兼容</td></tr>
+<tr><td>默认波特率</td><td><b>1 Mbps</b>（可切 500 kbps；250k/128k 保留）</td></tr>
+<tr><td>默认 ID</td><td><b>0（广播地址）</b> —— 新舵机第一次上电要先设 ID</td></tr>
+<tr><td>角度范围</td><td>0~4095 counts（标称 4096 counts/圈 ≈ 0.088°/count），出厂限位 <b>540~3800</b></td></tr>
+<tr><td>工作电压</td><td>6~9 V（实测 8~9 V 性能最好）</td></tr>
+<tr><td>状态指示</td><td>3 颗 LED（PA17 / PA22 / PA23，<b>高电平点亮</b>）</td></tr>
+</tbody></table>
+<p><b>特色功能</b></p>
+<ul>
+<li><b>力控</b>：估计电流（带符号 mA）、力矩模式（直接给目标电流）、重力前馈、碰撞检测（顶住/方向/锁存标志）</li>
+<li><b>轮模式</b>：恒速转动（对齐飞特的轮模式）</li>
+<li><b>同步读 / 同步写</b>：一条指令同时读写多颗舵机</li>
+<li><b>上电目标位置可设</b>：默认 0xFFFF = 保持当前位置（不归中、不动）；也可以设成固定角度，上电自动走过去</li>
+<li><b>参数掉电保存</b>：ID / 波特率 / PID / 限位 / 上电位置 / 总线驱动模式等写进 Flash，断电不丢</li>
+</ul>
+<hr>
+<h2 id="s1">2. 产品参数</h2>
+<h3 id="s2">2.1 电气参数</h3>
+<table>
+<thead><tr>
+<th>项目</th>
+<th>参数</th>
+</tr></thead><tbody>
+<tr><td>主控</td><td>ATSAMD10D14AMU（Cortex-M0+ 48 MHz，16 KB Flash / 4 KB RAM）</td></tr>
+<tr><td>电机驱动</td><td>DRV8838，1.8~11 V，峰值 1.8 A，RDS(on) ≈ 0.3 Ω</td></tr>
+<tr><td>角度反馈</td><td>电位器 → PA15 / AIN7，12 位 ADC（比例式）</td></tr>
+<tr><td>电流采样</td><td>PA02 / AIN0，0.1 Ω（0.1 V/A），<b>中点偏置双向采样</b>，上电自标定零点</td></tr>
+<tr><td>电压采样</td><td>PA10 / AIN8，4:1 分压，上报单位 0.1 V（9 V 读 90）</td></tr>
+<tr><td>总线</td><td>PA16 / SERCOM1，半双工单总线 TTL</td></tr>
+<tr><td>状态 LED</td><td>PA17 / PA22 / PA23（高电平点亮）</td></tr>
+<tr><td>控制周期</td><td>单拍 ≈0.44 ms（≈2.3 kHz）；位置环/电流环都在这一拍里跑</td></tr>
+</tbody></table>
+<h3 id="s2">2.2 性能参数</h3>
+<table>
+<thead><tr>
+<th>项目</th>
+<th>参数</th>
+</tr></thead><tbody>
+<tr><td><b>舵机质量</b></td><td><b>50 g</b>（含输出齿/舵盘，不含线；2026-09-27 用户拿秤称的，比先前估的 40 g 重）</td></tr>
+<tr><td><b>空载速度</b></td><td><b>320 °/s</b></td></tr>
+<tr><td>位置分辨率</td><td>1 count ≈ 0.088°（标称，4096 counts/圈）；实际一致性受电位器个体差异影响</td></tr>
+<tr><td><b>堵转扭矩</b></td><td><b>20 kg·cm ≈ 1.96 N·m</b>（@8.4 V 标称；9 V 时 ≈2.10 N·m；6 V 时 ≈1.40 N·m）</td></tr>
+<tr><td>力矩模式电流上限</td><td>≈±1.4 A（8.4 V / 6.1 Ω 堵转电流；B 桥峰值 1.8 A）</td></tr>
+<tr><td>电流上报</td><td>0~200 = 0~2.0 A（10 mA 单位，估计值，未做外部标定）</td></tr>
+<tr><td>堵转保护</td><td>碰撞标志 + 过流阈值可设（见控制表 124/125/123）</td></tr>
+<tr><td>默认 PID</td><td>P=50 / D=15 / I=0（v6.00/v6.10 整定值；v5.55 老固件是 P=20 / D=8）</td></tr>
+</tbody></table>
+<hr>
+<h2 id="s2">3. 接口定义</h2>
+<h3 id="s3">3.1 方形 5 针接口（调试 + 供电）</h3>
+<p>舵机侧面那个<b>方形 5 针插座</b>（方焊盘那端是第 1 脚）：</p>
+<table>
+<thead><tr>
+<th>序号</th>
+<th>名称</th>
+<th>说明</th>
+<th>烧录时</th>
+</tr></thead><tbody>
+<tr><td>1</td><td><b>GND</b></td><td>地（方焊盘）</td><td>✅ 必须接</td></tr>
+<tr><td>2</td><td><b>VCC</b></td><td>3.3 V（板载 LDO 输出）</td><td>❌ <b>不要接</b>调试器的 3.3 V（会和板上 LDO 打架）</td></tr>
+<tr><td>3</td><td><b>DIO</b></td><td>SWDIO（调试数据）</td><td>✅ 必须接</td></tr>
+<tr><td>4</td><td><b>CLK</b></td><td>SWCLK（调试时钟）</td><td>✅ 必须接</td></tr>
+<tr><td>5</td><td><b>RST</b></td><td>复位</td><td>可不接（SWD 能软复位）</td></tr>
+</tbody></table>
+<blockquote><b>DIO / CLK 接反了不会烧坏</b>，只是连不上 —— 两根对调再试即可。</blockquote>
+<blockquote>接线一律<b>共地</b>（GND 必须接）。</blockquote>
+<h3 id="s3">3.2 总线接线（正常使用）</h3>
+<p>舵机之间用<b>半双工单总线</b>串起来：所有舵机的信号线并联到适配器的一根信号线上，</p>
+<p>电源并联（6~9 V），地共地。</p>
+<blockquote>⚠ 总线是<b>单线半双工</b>：多颗舵机同时接时，必须让固件工作在</blockquote>
+<blockquote><b>总线驱动模式 = 1（平时高阻，只在发送时接管）</b>，也就是控制表 <b>寄存器 76 = 1</b></blockquote>
+<blockquote>—— 出厂标准配置就是 1。改成 0 会把总线一直推挽驱动，多机一上电就互相打架。</blockquote>
+<h3 id="s3">3.3 ★ 短接（连不上调试口时的关键一招）</h3>
+<p><b>把 CLK 和 GND 短接，然后上电，再松开。</b></p>
+<p>具体步骤：</p>
+<ol>
+<li>接好 <b>GND + DIO + CLK</b> 三根（RST 可不接）；</li>
+<li>用镊子/杜邦线把 <b>CLK 和 GND 短接</b>；</li>
+<li>给舵机上电（6~9 V）；</li>
+<li>保持短接 1~2 秒后<b>松开</b>；</li>
+<li>这时再点烧录/检查连接。</li>
+</ol>
+<p><b>原理</b>：SAMD 的 DSU 在 RESET 撤销时如果 <b>SWCLK 为低</b>，会把 CPU 按在复位状态，</p>
+<p>调试器正好靠这个窗口接管 —— 等价于"connect-under-reset"。</p>
+<p>我们的固件平时不需要这一步也能连；<b>偶尔连不上就试它</b>。</p>
+<blockquote>另一个已知现象：<b>短接 RST 到 GND 会让舵机立刻重启</b>（可以用它来硬重启，不改配置）。</blockquote>
+<hr>
+<h2 id="s3">4. 上位机使用说明</h2>
+<h3 id="s4">4.1 启动</h3>
+<pre>
+cd ~ &amp;&amp; python3 scs_gui.py          # macOS：必须用自带 Tk 8.6 的 python3（登录 shell 里的那个）
+</pre>
+<p><b>Windows</b>：<code>python scs_gui.py</code>，或者双击包里的 <code>run_gui.bat</code>（会自动检查</p>
+<p>tkinter / pyserial 有没有装，缺什么直接告诉你装什么）。</p>
+<p>两种发行包（都能用，功能一样）：</p>
+<table>
+<thead><tr>
+<th>包</th>
+<th>别人要装什么</th>
+</tr></thead><tbody>
+<tr><td><b>脚本版</b> <code>microduck_servo_gui_{mac,win}.zip</code></td><td>装 Python 3（带 tkinter）+ pyserial；（要烧录再加 openocd）</td></tr>
+<tr><td><b>免安装版</b> <code>microduck_servo_gui_mac_app.zip</code> / <code>..._win_exe.zip</code></td><td><b>什么都不用装</b>，双击就跑；只有"烧录固件"那一页还需要系统里有 openocd</td></tr>
+</tbody></table>
+<p>两种包里都带了 <b><code>samd10_servo/</code> 固件源码</b>（<code>main.c</code> = 这颗舵机跑的全部代码，注释齐全；</p>
+<p><code>link.ld</code>；<code>README_固件.md</code> 里写了编译命令和接线/短接要点）。想自己改固件就从这里开始。</p>
+<blockquote>调试/看参数（第 1、2 页）只需要"能开这个界面 + 有串口"；第 3 页烧录才需要</blockquote>
+<blockquote>openocd（自动找：环境变量 <code>MICRODUCK_OPENOCD</code> → 程序旁边 <code>openocd/</code> → PATH → 常见安装位置）</blockquote>
+<blockquote>和调试器（CMSIS-DAP 免驱 / ST-Link 要驱动）。</blockquote>
+<p>界面分三页：</p>
+<table>
+<thead><tr>
+<th>页</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr><td><b>① 单舵机调试</b></td><td>调一颗：实时位置、目标位置滑条、速度/加速度、力控（力矩模式/前馈/碰撞）、LED、寄存器表</td></tr>
+<tr><td><b>② 总线总览</b></td><td>一次看<b>所有在线舵机</b>：每颗一行（位置/速度/负载/电流/电压/温度）+ 一个目标位置滑条；还有"随机同步发送"演示</td></tr>
+<tr><td><b>③ 烧录固件</b></td><td>一键烧录（含解锁、写熔丝、设 ID、写标准配置、快照）</td></tr>
+</tbody></table>
+<p>最上面那条工具栏（串口 / 波特率 / 连接 / ID / PING）<b>三页共用</b>。</p>
+<h3 id="s4">4.2 连接与基本操作（第 1 页）</h3>
+<ol>
+<li>选串口（<code>/dev/cu.usbmodem*</code>，插座上的 USB-TTL 适配器）→ 波特率 <b>1000000</b> → 点【连接】；</li>
+<li>填 ID → 点【PING】确认在线（或在寄存器表点【读全部】）；</li>
+<li>拖"目标位置"滑条 → 勾上 <b>拖动即发送</b> 就能边拖边走；【发送】是按一次发一次；</li>
+<li>速度和加速度用编辑框（回车即生效，<code>0</code> = 不限速 / 最快）；</li>
+<li>【扭矩开 / 扭矩关】控制松力；</li>
+<li>【实时刷新】勾上就开始实时刷位置/速度/电压/温度/电流/占空比；</li>
+<li>寄存器表：点一行 → <b>底部会显示那一行的完整说明</b>；【读全部】读表里所有项，</li>
+<p>   【扫 0~127 全部】连固件里没用到的地址也扫出来（保证"没有漏掉的参数"）。</p>
+</ol>
+<h3 id="s4">4.3 总线总览（第 2 页）</h3>
+<ol>
+<li>先在第 1 页【连接】（连上会自动扫一遍）；</li>
+<li>【扫描总线】按 ID 范围（默认 1~40）扫，每颗舵机生成一行：</li>
+<p>   版本 / 模式 / 当前位置（带进度条）/ 当前速度 / 负载 / 电流 / 电压 / 温度 / 静止或移动；</p>
+<li>每行下面有<b>目标位置滑条</b>（可勾"拖动即发送"）+【发送】【回中】；</li>
+<p>   —— 舵机不在<b>位置模式</b>时不会发送（那时 42-43 是目标电流），会在那行标红提示；</p>
+<li><b>随机同步发送（演示用）</b>：一条 SYNC_WRITE 让所有舵机同时动；</li>
+<p>   可设"以 2048 为中心 ±幅度"，勾【连续演示】每 N ms 随机摆一次，【全部回中】一键回中。</p>
+</ol>
+<h3 id="s4">4.4 怎么设"上电目标位置"</h3>
+<ol>
+<li>先让舵机停在你要的位置（拖滑条过去，或用手摆好）；</li>
+<li>参数表下方点 <b>【把当前位置设为上电位置】</b> —— 它会读当前位置 → 写进寄存器 73-74 → 读回确认；</li>
+<li>断电重上电 → 它就走到那个位置。</li>
+</ol>
+<p>想恢复"上电不动"：点 <b>【取消上电位置(上电保持不动)】</b>（写 0xFFFF = 保持当前位置）。</p>
+<p>注意：目标值会被<b>夹到角度下限/上限（默认 540~3800）</b>；上电那一下按固件当前速度走，</p>
+<p>想柔和点就把<b>加速度（41）</b>设大一些（41 会掉电保存）。</p>
+<hr>
+<h2 id="s4">5. 烧录固件</h2>
+<h3 id="s5">5.1 需要什么</h3>
+<table>
+<thead><tr>
+<th>工具</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>调试器</td><td><b>CMSIS-DAP（free-dap）</b> 或 <b>ST-Link V2</b>，插在 Mac 的 USB 上</td></tr>
+<tr><td>电源</td><td>舵机 6~9 V 独立供电（调试器只做信号，<b>不要给舵机供 3.3 V</b>）</td></tr>
+<tr><td>固件</td><td><code>~/ours.bin</code>（或 <code>ours_v5.xx.bin</code>）</td></tr>
+</tbody></table>
+<blockquote><b>什么时候必须用 CMSIS-DAP</b>：给<b>原厂锁片</b>（没解锁过的新舵机）做"整片擦除 + 写熔丝"时。</blockquote>
+<blockquote>这一步要直写 DSU 寄存器（openocd 的 <code>m0.dap apreg</code>），</blockquote>
+<blockquote><b>ST-Link 走 HLA 通道不提供这种低层访问</b>，实测做不到 —— 只有 CMSIS-DAP 能解锁。</blockquote>
+<blockquote>已经解锁过的舵机，ST-Link 一样能烧。</blockquote>
+<h3 id="s5">5.2 上位机第 3 页操作</h3>
+<ol>
+<li>选<b>调试器</b>：自动 / CMSIS-DAP / ST-Link；</li>
+<li>选<b>模式</b>：</li>
+</ol>
+<table>
+<thead><tr>
+<th>模式</th>
+<th>什么时候用</th>
+<th>会不会动熔丝</th>
+</tr></thead><tbody>
+<tr><td><b>自动（默认）</b></td><td>通用</td><td>已解锁 → <b>不动</b>，直接烧；未解锁 → 自动解锁</td></tr>
+<tr><td>只烧录</td><td>给自己烧过的舵机升级固件</td><td>绝不动熔丝</td></tr>
+<tr><td>强制解锁 + 烧录</td><td>全新原厂舵机（第一次刷我们的固件）</td><td><b>整片擦除</b>，不可恢复</td></tr>
+</tbody></table>
+<ol>
+<li>填<b>目标 ID</b>（1~253）和<b>固件路径</b>（有"浏览…"）；</li>
+<li>点 <b>【▶ 一键烧录】</b>，然后看步骤条和日志：</li>
+</ol>
+<p>   ```</p>
+<p>   ① 连接芯片 → ② 解锁：整片擦除 → ③ 解锁：写 User Row → ④ 断电重新上电</p>
+<p>   → ⑤ 烧录固件 → ⑥ 校验 Flash → ⑦ 设 ID + 写配置 → ⑧ 快照</p>
+<p>   ```</p>
+<ul>
+<li>第 ①~③ 步只在需要解锁时才做，已解锁的舵机会显示"— 跳过"；</li>
+<li>走到第 ④ 步时：**把舵机电源和调试器 USB 都断掉 → 等 10 秒 → 先上舵机电、再插 USB</li>
+<p>     → 点【继续（已断电重上电）】**；</p>
+<li>第 ⑦ 步会自动设 ID 并写入<b>标准台架配置</b>（P=50/D=15/I=0、限位 540~3800、</li>
+<p>     总线驱动模式=1、PWM 20 kHz、上电位置=保持当前位置…）。</p>
+</ul>
+<ol>
+<li><b>烧录时程序会自动把串口断开</b>（SWD 会把内核停住，串口和它不能同时用），</li>
+<p>   烧完自动接回并重扫总线 —— 这一步不用你手动做。</p>
+</ol>
+<blockquote>原来的网页版烧录工具（<code>~/flash_gui.py</code>，浏览器打开 <code>http://127.0.0.1:8777</code>）仍然可用，</blockquote>
+<blockquote>功能和第 3 页完全一样。</blockquote>
+<h3 id="s5">5.3 接线与短接（第一次烧录照这个做）</h3>
+<ol>
+<li>舵机用自己的 6~9 V 电源上电；</li>
+<li>调试器 <b>GND / DIO / CLK</b> 三根接到舵机方形 5 针口（RST 可不接，VCC 不要接）；</li>
+<li>如果连不上：<b>把 CLK 短接到 GND → 上电 → 松开</b>，再试（见 3.3）；</li>
+<li>点【检查连接】应看到：</li>
+<p>   <code>调试器：CMSIS-DAP ✅</code> + <code>（连接检查：内存可读 = 已解锁）</code>。</p>
+</ol>
+<h3 id="s5">5.4 常见报错对照</h3>
+<table>
+<thead><tr>
+<th>现象</th>
+<th>原因 / 处理</th>
+</tr></thead><tbody>
+<tr><td><code>找不到调试器</code></td><td>调试器没插在 <b>Mac</b> 的 USB 上（插在别的电脑上看不到）</td></tr>
+<tr><td><code>Halt timed out</code> / <code>examination failed</code></td><td>① 原厂锁片（正常，走解锁流程）；② 内核被上次调试会话按在 DSU 复位里（新版会自动救回）；③ SWD 两根接反/没接</td></tr>
+<tr><td><code>❌ 整片擦除没成功</code></td><td>SWD 三根没接好、舵机没供电、或已有别的 openocd 进程占着调试器</td></tr>
+<tr><td><code>❌ ST-Link 解不了锁</code></td><td>锁片必须换 <b>CMSIS-DAP</b></td></tr>
+<tr><td><code>❌ 烧录失败 NVM lock error</code></td><td>熔丝还没重载 → <b>断电重上电</b>再来一次（先做第 ④ 步）</td></tr>
+<tr><td><code>❌ 总线无应答</code></td><td>固件烧好了但总线上问不到：信号线没接到适配器，或波特率不对</td></tr>
+<tr><td>总线一颗都不应答</td><td>舵机没上电 / 信号线没接 / 波特率不是 1 M / 总线驱动模式被改成了 0</td></tr>
+<tr><td>上电后舵机自己抽一下</td><td>上电目标位置被设成了固定角度 → 【取消上电位置】恢复 0xFFFF</td></tr>
+</tbody></table>
+<hr>
+<h2 id="s5">6. 通信协议（SCS 兼容）</h2>
+<blockquote>本章结构对齐飞特官方《SCS通信协议》。<b>帧格式、指令码、校验和算法完全一致</b>，</blockquote>
+<blockquote>差别只在支持的指令条数（总线控制必需的那几条我们都实现了，见 6.4）。</blockquote>
+<h3 id="s6">6.1 通信协议概要</h3>
+<ul>
+<li>电平：<b>TTL 单总线</b>（半双工；RS485 变体我们没做）</li>
+<li>串行异步：1 位起始位 + 8 位数据位 + 1 位停止位，<b>无奇偶校验</b>（一帧 10 位）</li>
+<li>问答方式：控制器发<b>指令帧</b> → 舵机返回<b>应答帧</b>；只有 ID 匹配的舵机才完整接收</li>
+<li>ID：1~253。<b>ID=0 是出厂默认地址</b>（新舵机没设过 ID 时就用 0 点名它）；</li>
+<p>  <b>254 (0xFE) = 广播</b>：所有舵机都执行，除 PING 外<b>都不回应答</b></p>
+<li><b>字节序：大端（高字节在前、低字节在后）</b> —— 和飞特《SCSCL内存表手册》一致</li>
+<p>  （手册原文："电位器类型舵机为大端格式（高字节在前低字节在后）"）</p>
+</ul>
+<blockquote>⚠ <b>飞特两份文档自相矛盾</b>：《SCS通信协议》正文说电位器型是大端，但它自己的例帧用的是</blockquote>
+<blockquote><b>小端</b>（例 2 应答 <code>18 05</code> 按小端才是 0x0518）。<b>我们按《内存表手册》= 大端</b>。</blockquote>
+<blockquote>写第三方驱动器时，16 位量请按"高字节在前"发。</blockquote>
+<h3 id="s6">6.2 指令帧</h3>
+<table>
+<thead><tr>
+<th>字头</th>
+<th>ID号</th>
+<th>数据长度</th>
+<th>指令</th>
+<th>参数</th>
+<th>校验和</th>
+</tr></thead><tbody>
+<tr><td>0xFF 0xFF</td><td>ID</td><td>Length</td><td>Instruction</td><td>Parameter1 … Parameter N</td><td>Check Sum</td></tr>
+</tbody></table>
+<ul>
+<li><b>字头</b>：连续收到两个 0xFF 表示有数据包到达</li>
+<li><b>ID号</b>：0~253（0x00~0xFD）；254（0xFE）为广播</li>
+<li><b>数据长度</b>：等于"参数个数 N + 2"</li>
+<li><b>参数</b>：16 位量拆成两个字节，<b>高字节在前</b>（见 6.1）</li>
+<li><b>校验和</b>：<code>Check Sum = ~(ID + Length + Instruction + P1 + … + PN)</code>，</li>
+<p>  括号内和超过 255 取最低字节，<code>~</code> 表示按位取反</p>
+</ul>
+<h3 id="s6">6.3 应答帧</h3>
+<table>
+<thead><tr>
+<th>字头</th>
+<th>ID号</th>
+<th>数据长度</th>
+<th>状态码</th>
+<th>参数</th>
+<th>校验和</th>
+</tr></thead><tbody>
+<tr><td>0xFF 0xFF</td><td>ID</td><td>Length</td><td>ERROR</td><td>Parameter1 … Parameter N</td><td>Check Sum</td></tr>
+</tbody></table>
+<p>状态码 ERROR：0 = 正常（我们固件恒为 0；飞特的电压/温度/过载报警位我们没启用）。</p>
+<h3 id="s6">6.4 指令类型</h3>
+<table>
+<thead><tr>
+<th>指令</th>
+<th>功能</th>
+<th>值</th>
+<th>参数长度</th>
+<th>我们</th>
+</tr></thead><tbody>
+<tr><td>PING</td><td>查询工作状态</td><td>0x01</td><td>0</td><td>✅ 回自己的 ID；广播 PING 不回（和飞特一致）</td></tr>
+<tr><td>READ DATA</td><td>读控制表</td><td>0x02</td><td>2</td><td>✅</td></tr>
+<tr><td>WRITE DATA</td><td>写控制表</td><td>0x03</td><td>≥2</td><td>✅</td></tr>
+<tr><td>REG WRITE</td><td>异步写（先暂存，等 ACTION）</td><td>0x04</td><td>≥4</td><td>✅ 暂存区 8 字节</td></tr>
+<tr><td>ACTION</td><td>执行异步写</td><td>0x05</td><td>0</td><td>✅</td></tr>
+<tr><td>SYNC READ</td><td>同步读多颗</td><td>0x82</td><td>≥3</td><td>✅</td></tr>
+<tr><td>SYNC WRITE</td><td>同步写多颗</td><td>0x83</td><td>≥2</td><td>✅</td></tr>
+<tr><td>RESET（<b>我们的口径</b>）</td><td>恢复出厂：擦掉 Flash 配置，ID 回 0</td><td>0x06</td><td>0</td><td>✅</td></tr>
+<tr><td>位置校准</td><td>当前位置校准为设定值</td><td>0x0B</td><td>0 或 2</td><td>❌ 未实现（可用 73-74 + 断电重上电替代）</td></tr>
+<tr><td>重启舵机</td><td>重启</td><td>0x08</td><td>0</td><td>❌ 未实现</td></tr>
+<tr><td>参数备份 / 恢复</td><td>备份/恢复参数</td><td>0x09 / 0x06</td><td>0</td><td>❌ 未实现（见 6.6 的 0x06 冲突说明）</td></tr>
+</tbody></table>
+<h3 id="s6">6.5 各指令例帧</h3>
+<blockquote>下面每个校验和都是按 6.2 的公式<b>实算</b>的；两个公式和飞特官方例子</blockquote>
+<blockquote>（<code>FF FF FE 20 83 2A 06 … 58</code>、<code>FF FF FE 06 82 38 08 01 02 36</code>）对得上。</blockquote>
+<p><b>① 查询 ID=1 的工作状态（PING）</b></p>
+<pre>
+指令帧：FF FF 01 02 01 FB
+应答帧：FF FF 01 02 00 FC
+</pre>
+<p><b>② 读 ID=1 的当前位置（地址 0x38，长度 2）</b></p>
+<pre>
+指令帧：FF FF 01 04 02 38 02 BE
+应答帧：FF FF 01 04 00 08 00 F2      → 位置 = 0x0800 = 2048
+</pre>
+<p><b>③ 让 ID=1 以 1000 步/s 走到 2048（写地址 42，连续 6 字节）</b></p>
+<pre>
+指令帧：FF FF 01 09 03 2A 08 00 00 00 E8 03 D5
+                    └ 地址42 ┬ 位置 ┬ 预留 ┬ 速度（高字节在前）
+应答帧：FF FF 01 02 00 FC
+</pre>
+<p><b>④ 异步写 ID=1（先暂存）→ 再 ACTION 执行</b></p>
+<pre>
+REG WRITE：FF FF 01 09 04 2A 08 00 00 00 E8 03 D4      → 应答 FF FF 01 02 00 FC
+ACTION   ：FF FF 01 02 05 F7                            → 应答 FF FF 01 02 00 FC
+多颗时 ACTION 用广播：FF FF FE 02 05 FA                → 无应答
+</pre>
+<p><b>⑤ 同步写：ID 1、2 一起去 2048（地址 2A，长度 6）</b></p>
+<pre>
+指令帧：FF FF FE 12 83 2A 06 01 08 00 00 00 00 00 02 08 00 00 00 00 00 29
+                            └ 地址 ┬ 长度 ┬ ID1 数据 ┬ ID2 数据 ┘
+应答：无（广播不回应答）
+</pre>
+<p><b>⑥ 同步读：读 ID 1、2 的位置（地址 38，长度 2）</b></p>
+<pre>
+指令帧：FF FF FE 06 82 38 02 01 02 3C
+应答  ：FF FF 01 04 00 08 00 F2     （ID1，位置 2048）
+        FF FF 02 04 00 07 FF F3     （ID2，位置 2047）
+※ 应答顺序 = 指令里 ID 的顺序
+</pre>
+<p><b>⑦ 恢复出厂（我们：擦配置 + ID 回 0）</b></p>
+<pre>
+指令帧：FF FF 01 02 06 F6      → 应答 FF FF 01 02 00 FC
+（用广播 0xFE 发同一个指令，总线上所有舵机一起恢复出厂，且不回应答）
+</pre>
+<h3 id="s6">6.6 和飞特协议的两个差异（写第三方程序必看）</h3>
+<table>
+<thead><tr>
+<th>项</th>
+<th>飞特</th>
+<th>我们</th>
+<th>影响</th>
+</tr></thead><tbody>
+<tr><td><b>0x06 的含义</b></td><td>0x06 = 参数恢复（除 ID 外恢复出厂）；<b>RESET 是 0x0A</b></td><td><b>0x06 = 恢复出厂（连 ID 一起回 0）</b>；<b>0x0A 不响应</b></td><td>飞特上位机点"复位"不会生效；我们的 <code>setid.py ... reset</code> 会连 ID 一起清</td></tr>
+<tr><td>广播 PING</td><td>广播 PING 舵机也回（多个舵机会撞包）</td><td>广播 PING <b>不回</b>（避免撞包）</td><td>广播点名请改用逐个 ID 的 PING</td></tr>
+</tbody></table>
+<hr>
+<h2 id="s6">7. 舵机内存表（控制表）</h2>
+<blockquote>表格列和飞特《SCSCL舵机内存表手册》一致：**地址DEC / 地址HEX / 功能名称 / 字节数 /</blockquote>
+<blockquote>初始值 / 权限 / 取值范围 / 单位 / 说明**。</blockquote>
+<blockquote>16 位量一律<b>高字节在前</b>（地址小的存高字节）。</blockquote>
+<blockquote>改"配置类（EPROM）"寄存器前<b>先写 48 = 0 解锁</b>（出厂默认上锁）。</blockquote>
+<blockquote>带 ★ 的是我们自己的扩展项。</blockquote>
+<h3 id="s7">7.1 版本信息</h3>
+<table>
+<thead><tr>
+<th>地址DEC</th>
+<th>地址HEX</th>
+<th>功能名称</th>
+<th>字节数</th>
+<th>初始值</th>
+<th>权限</th>
+<th>取值范围</th>
+<th>单位</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>3</td><td>0x03</td><td>固件主版本号</td><td>1</td><td>7</td><td>只读</td><td>--</td><td>--</td><td>v8.04_dbg 读回来是 7（源码 <code>FW_VER_MAJOR</code> 没跟着发行标号改）</td></tr>
+<tr><td>4</td><td>0x04</td><td>固件次版本号</td><td>1</td><td>66</td><td>只读</td><td>--</td><td>--</td><td>v8.04_dbg 读回来是 66 ⇒ 合起来显示 7.66</td></tr>
+</tbody></table>
+<h3 id="s7">7.2 EPROM 配置（掉电保存）</h3>
+<table>
+<thead><tr>
+<th>地址DEC</th>
+<th>地址HEX</th>
+<th>功能名称</th>
+<th>字节数</th>
+<th>初始值</th>
+<th>权限</th>
+<th>取值范围</th>
+<th>单位</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>5</td><td>0x05</td><td>舵机ID</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 253</td><td>号</td><td>总线上唯一标识；出厂 0（广播地址）</td></tr>
+<tr><td>6</td><td>0x06</td><td>波特率码</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 3</td><td>无</td><td>0=1000000，1=500000，2=250000，3=128000</td></tr>
+<tr><td>7</td><td>0x07</td><td>回读延时</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>保留（当前固件只存着，不参与逻辑）</td></tr>
+<tr><td>9</td><td>0x09</td><td>最小角度限制</td><td>2</td><td>540</td><td>读写</td><td>0 ~ 4095</td><td>步</td><td>出厂 540</td></tr>
+<tr><td>11</td><td>0x0B</td><td>最大角度限制</td><td>2</td><td>3800</td><td>读写</td><td>0 ~ 4095</td><td>步</td><td>出厂 3800</td></tr>
+<tr><td>13</td><td>0x0D</td><td>最高温度上限</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>°C</td><td>0=关（板载温度未校准，建议保持 0）</td></tr>
+<tr><td>14</td><td>0x0E</td><td>最高输入电压</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>0.1V</td><td>0=关</td></tr>
+<tr><td>15</td><td>0x0F</td><td>最低输入电压</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>0.1V</td><td>0=关</td></tr>
+<tr><td>16</td><td>0x10</td><td>最大扭矩</td><td>2</td><td>1000</td><td>读写</td><td>0 ~ 1000</td><td>0.1%</td><td>限占空比上限</td></tr>
+<tr><td>21</td><td>0x15</td><td>位置环 P</td><td>1</td><td>20</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>比例增益（位置→速度）</td></tr>
+<tr><td>22</td><td>0x16</td><td>位置环 D</td><td>1</td><td>8</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>微分/阻尼</td></tr>
+<tr><td>23</td><td>0x17</td><td>位置环 I</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>★飞特此处"无定义"；我们做成了积分项，默认 0 关</td></tr>
+<tr><td>24</td><td>0x18</td><td>最小启动力</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>0=不用。★飞特是 2 字节（0.1%），我们 1 字节</td></tr>
+<tr><td>26</td><td>0x1A</td><td>正向不灵敏区</td><td>1</td><td>6</td><td>读写</td><td>0 ~ 255</td><td>步</td><td>死区</td></tr>
+<tr><td>27</td><td>0x1B</td><td>负向不灵敏区</td><td>1</td><td>6</td><td>读写</td><td>0 ~ 255</td><td>步</td><td>死区</td></tr>
+<tr><td>29</td><td>0x1D</td><td>方向开关</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>★1=把位置方向整个反过来（机械装反了用）</td></tr>
+<tr><td>33</td><td>0x21</td><td>工作模式</td><td>1</td><td>0</td><td>读写</td><td>0 / 1 / 3</td><td>无</td><td>0=位置伺服，1=轮速（恒速），3=力矩</td></tr>
+<tr><td>40</td><td>0x28</td><td>扭矩使能</td><td>1</td><td>1</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>1=开，0=松力。★飞特 2=阻尼档我们没做</td></tr>
+<tr><td>41</td><td>0x29</td><td>加速度</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>0=最快，越大越柔和</td></tr>
+<tr><td>48</td><td>0x30</td><td>锁</td><td>1</td><td>1</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>1=配置只读（写 EPROM 前先写 0）</td></tr>
+<tr><td>73</td><td>0x49</td><td>★上电目标位置</td><td>2</td><td>0xFFFF</td><td>读写</td><td>0 ~ 4095 / 0xFFFF</td><td>步</td><td><b>0xFFFF=保持当前位置（默认，不归中）</b>；其它值=上电走到该位置</td></tr>
+<tr><td>75</td><td>0x4B</td><td>★方向自检结果</td><td>1</td><td>0</td><td>读写</td><td>0 / 1 / 2</td><td>无</td><td>1=正，2=反，0=还没测过（固件首次上电自己推一次后写回）</td></tr>
+<tr><td>76</td><td>0x4C</td><td>★总线驱动模式</td><td>1</td><td>1</td><td>读写</td><td>0 ~ 1</td><td>无</td><td><b>1=平时高阻（多机总线必需）</b>，0=一直推挽驱动</td></tr>
+<tr><td>82</td><td>0x52</td><td>位置重映射</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>1=把 83-86 的窗口拉伸到 0~4095；0=直接用电位器步数</td></tr>
+<tr><td>83</td><td>0x53</td><td>行程窗口低</td><td>2</td><td>0xFFFF</td><td>读写</td><td>0 ~ 4095</td><td>步</td><td>配合 82=1；0xFFFF=改用 9-10</td></tr>
+<tr><td>85</td><td>0x55</td><td>行程窗口高</td><td>2</td><td>0xFFFF</td><td>读写</td><td>0 ~ 4095</td><td>步</td><td>配合 82=1；0xFFFF=改用 11-12</td></tr>
+<tr><td>87</td><td>0x57</td><td>PWM 频率档</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 3</td><td>无</td><td>0=20kHz，1=26.7kHz，2=40kHz，3=16kHz</td></tr>
+<tr><td>88</td><td>0x58</td><td>★换向消隐拍数</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>拍</td><td>0=默认 15 拍；0xFF=关（过冲更小）</td></tr>
+<tr><td>89</td><td>0x59</td><td>★刹车联锁</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>0=关（默认），1=开</td></tr>
+</tbody></table>
+<h3 id="s7">7.3 SRAM 控制（掉电不保存）</h3>
+<table>
+<thead><tr>
+<th>地址DEC</th>
+<th>地址HEX</th>
+<th>功能名称</th>
+<th>字节数</th>
+<th>初始值</th>
+<th>权限</th>
+<th>取值范围</th>
+<th>单位</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>8</td><td>0x08</td><td>应答开关</td><td>1</td><td>1</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>1=所有指令回 ACK；0=只有读/PING 回。★我们放 SRAM（飞特在 EPROM）</td></tr>
+<tr><td>37</td><td>0x25</td><td>★速度阻尼</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>0=默认 250，常用 150。★飞特此地址是"保持扭矩"</td></tr>
+<tr><td>39</td><td>0x27</td><td>★临近目标限速</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>0=默认 2；0xFF=关。★飞特此地址是"过载扭矩"</td></tr>
+<tr><td>42</td><td>0x2A</td><td>目标位置 / 目标电流</td><td>2</td><td>0</td><td>读写</td><td>0 ~ 4095 / ±1000</td><td>步 / mA</td><td>位置模式=目标位置；<b>力矩模式=目标电流 mA（带符号）</b></td></tr>
+<tr><td>44</td><td>0x2C</td><td>目标时间</td><td>2</td><td>0</td><td>读写</td><td>0 ~ 65535</td><td>ms</td><td>0=不限时</td></tr>
+<tr><td>46</td><td>0x2E</td><td>目标速度</td><td>2</td><td>0</td><td>读写</td><td>0 ~ 1000</td><td>步/s</td><td>0=不限速（用固件最大速度）</td></tr>
+<tr><td>71</td><td>0x47</td><td>★规划减速</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>0=默认 8；0xFF=关</td></tr>
+<tr><td>90</td><td>0x5A</td><td>★刹车段阻尼</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>0=默认 32，0xFF=关</td></tr>
+<tr><td>91</td><td>0x5B</td><td>★刹车段阈值</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>无</td><td>0=默认 128（≈1250 步/s）</td></tr>
+<tr><td>92</td><td>0x5C</td><td>★速度观测器 α</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>×256</td><td>0=关（默认）</td></tr>
+<tr><td>93</td><td>0x5D</td><td>★速度观测器 β</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>×256</td><td>0=默认 6</td></tr>
+<tr><td>94</td><td>0x5E</td><td>★追踪缓冲开关</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>≠0=开（占 RAM）</td></tr>
+<tr><td>97</td><td>0x61</td><td>★起步踢力拍数</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>拍</td><td>0=默认 12（主机给了速度/时间就不踢）</td></tr>
+<tr><td>98</td><td>0x62</td><td>★保持判定拍数</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>拍</td><td>0=默认 6；0xFF=很晚才进"保持"</td></tr>
+<tr><td>99</td><td>0x63</td><td>★保持触发门槛</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>步</td><td>0=默认 12</td></tr>
+<tr><td>104</td><td>0x68</td><td>LED 调试钩子</td><td>1</td><td>1</td><td>读写</td><td>0 ~ 1</td><td>无</td><td>bit0=1 时调试器接管灭灯</td></tr>
+<tr><td>105</td><td>0x69</td><td>★消隐触发阈值</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>占空比</td><td>0=默认 60（≈20%），0xFF=永远消隐</td></tr>
+<tr><td>107</td><td>0x6B</td><td>LED 掩码</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 7</td><td>无</td><td>bit0=PA17，bit1=PA22，bit2=PA23；0=三颗都用</td></tr>
+<tr><td>108</td><td>0x6C</td><td>ADC 普查通道</td><td>1</td><td>0xFF</td><td>读写</td><td>0 ~ 31 / 0xFF</td><td>无</td><td>调试用；0xFF=关</td></tr>
+<tr><td>114</td><td>0x72</td><td>施加占空比</td><td>2</td><td>--</td><td>只读</td><td>0 ~ 300</td><td>0.33%</td><td>看有没有在出力</td></tr>
+<tr><td>119</td><td>0x77</td><td>LED 效果</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 8</td><td>无</td><td>0 原厂计数器/1 常亮/2 常灭/3 心跳/4 碰撞指示/5 总线活动/6 点名双闪/7 故障指示/8 流水灯</td></tr>
+<tr><td>121</td><td>0x79</td><td>★估计电流</td><td>2</td><td>--</td><td>只读</td><td>−1000 ~ 1000</td><td>mA</td><td>力控核心：I=(V·duty−Ke·ω)/R</td></tr>
+<tr><td>123</td><td>0x7B</td><td>★碰撞标志</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 7</td><td>无</td><td>bit0 正在顶 / bit1 方向 / bit2 锁存（写 0 全清）</td></tr>
+<tr><td>124</td><td>0x7C</td><td>★碰撞阈值</td><td>1</td><td>30</td><td>读写</td><td>0 ~ 255</td><td>步</td><td>0=默认 30（≈2.4°）</td></tr>
+<tr><td>125</td><td>0x7D</td><td>★碰撞窗口</td><td>1</td><td>12</td><td>读写</td><td>0 ~ 255</td><td>×4.3ms</td><td>0=默认 12（≈52ms）</td></tr>
+<tr><td>126</td><td>0x7E</td><td>★力矩软限速</td><td>1</td><td>0</td><td>读写</td><td>0 ~ 255</td><td>×100 步/s</td><td>0=默认 3200，0xFF=不限</td></tr>
+<tr><td>127</td><td>0x7F</td><td>★重力前馈</td><td>1</td><td>0</td><td>读写</td><td>−100 ~ 100</td><td>%</td><td>带符号占空比；稳态表现为位置偏移</td></tr>
+</tbody></table>
+<h3 id="s7">7.4 SRAM 反馈（只读）</h3>
+<table>
+<thead><tr>
+<th>地址DEC</th>
+<th>地址HEX</th>
+<th>功能名称</th>
+<th>字节数</th>
+<th>初始值</th>
+<th>权限</th>
+<th>取值范围</th>
+<th>单位</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>56</td><td>0x38</td><td>当前位置</td><td>2</td><td>--</td><td>只读</td><td>0 ~ 4095</td><td>步</td><td>电位器绝对位置</td></tr>
+<tr><td>58</td><td>0x3A</td><td>当前速度</td><td>2</td><td>--</td><td>只读</td><td>0 ~ 1000</td><td>步/s</td><td>和 46 同尺度</td></tr>
+<tr><td>60</td><td>0x3C</td><td>当前负载</td><td>2</td><td>--</td><td>只读</td><td>0 ~ 200</td><td>≈0.5%</td><td>由电流估计器写（0~200 ≈ 0~2A）</td></tr>
+<tr><td>62</td><td>0x3E</td><td>当前电压</td><td>1</td><td>--</td><td>只读</td><td>0 ~ 255</td><td>0.1V</td><td>9V 读 90</td></tr>
+<tr><td>63</td><td>0x3F</td><td>当前温度</td><td>1</td><td>--</td><td>只读</td><td>--</td><td>°C</td><td>未校准，只看趋势</td></tr>
+<tr><td>64</td><td>0x40</td><td>★估计电流(镜像)</td><td>2</td><td>--</td><td>只读</td><td>−1000 ~ 1000</td><td>mA</td><td>和 121-122 同一份（为了同步读一次读全）</td></tr>
+<tr><td>66</td><td>0x42</td><td>移动标志</td><td>1</td><td>0</td><td>只读</td><td>0 ~ 1</td><td>无</td><td>1=正在动</td></tr>
+<tr><td>67</td><td>0x43</td><td>★碰撞标志(镜像)</td><td>1</td><td>0</td><td>只读</td><td>0 ~ 7</td><td>无</td><td>和 123 同一份</td></tr>
+<tr><td>69</td><td>0x45</td><td>当前电流</td><td>2</td><td>--</td><td>只读</td><td>0 ~ 200</td><td>10mA</td><td>0~200 = 0~2A（估计值）</td></tr>
+<tr><td>100</td><td>0x64</td><td>LED 状态</td><td>1</td><td>0</td><td>只读</td><td>--</td><td>无</td><td>低 4 位=DHCSR，高 4 位=实际亮的灯</td></tr>
+<tr><td>112</td><td>0x70</td><td>原始电流×8</td><td>2</td><td>--</td><td>只读</td><td>--</td><td>无</td><td>调试用（≠估计电流）</td></tr>
+</tbody></table>
+<h3 id="s7">7.5 特殊字节解释</h3>
+<p><b>碰撞标志（123 / 67）</b></p>
+<ul>
+<li>BIT0（1）：正在顶住（碰撞）</li>
+<li>BIT1（2）：方向（0=正向被顶，1=负向被顶）</li>
+<li>BIT2（4）：锁存（顶过一次就置起，写 0 清）</li>
+</ul>
+<p><b>工作模式（33）</b>：0=位置伺服；1=轮速（恒速，目标速度写 46）；3=力矩（目标电流写 42-43，带符号 mA）</p>
+<p><b>LED 掩码（107）</b>：BIT0=PA17，BIT1=PA22，BIT2=PA23；写 0 或大于 7 都按"三颗都用"</p>
+<p><b>LED 状态（100）</b>：低 4 位是 DHCSR（bit0=调试器接管、bit1=暂停），高 4 位的 bit0/1/2 = 实际亮的灯</p>
+<p><b>波特率码（6）</b>：0=1M，1=500k，2=250k，3=128k（改完立刻生效，掉电保存）</p>
+<p><b>方向自检结果（75）</b>：0=还没测过（固件下次上电会自己推一下）、1=正向、2=反向</p>
+<p><b>应答开关（8）</b>：1=所有指令都回 ACK；<b>0=只有 READ 和 PING 回</b>（写命令不回）—— 多舵机高频控制时可以关掉省带宽</p>
+<h3 id="s7">7.6 和飞特《SCSCL内存表手册》对照（哪些一样、哪些不一样）</h3>
+<table>
+<thead><tr>
+<th>项</th>
+<th>飞特 SCSCL</th>
+<th>我们</th>
+<th>备注</th>
+</tr></thead><tbody>
+<tr><td>地址分配</td><td>5/6/8/9/11/13/14/15/16/21/22/24/26/27/40/41/42/44/46/48/56/58/60/62/63/66</td><td><b>完全一致</b></td><td>直接照抄的骨架</td></tr>
+<tr><td>角度分辨率</td><td>0 ~ 1023 步（10 位）</td><td><b>0 ~ 4095 步（12 位）</b></td><td>我们精度高 4 倍</td></tr>
+<tr><td>角度限制默认</td><td>20 / 1003</td><td>540 / 3800</td><td></td></tr>
+<tr><td>字节序</td><td>内存表：大端</td><td><b>大端</b> ✅</td><td>见 6.1 的说明（协议文档例子是小端，自相矛盾）</td></tr>
+<tr><td>23</td><td>无定义</td><td><b>I（积分）</b></td><td>我们启用了</td></tr>
+<tr><td>24 最小启动力</td><td>2 字节（0.1%）</td><td><b>1 字节</b></td><td>长度不同</td></tr>
+<tr><td>37 / 38 / 39</td><td>保持扭矩 / 保护时间 / 过载扭矩</td><td><b>速度阻尼 / 未用 / 临近目标限速</b></td><td>同地址不同含义，用飞特上位机时注意</td></tr>
+<tr><td>40 扭矩开关</td><td>0/1/2（2=阻尼）</td><td>0/1</td><td>没有阻尼档</td></tr>
+<tr><td>8 应答状态</td><td>EPROM（掉电保存）</td><td><b>SRAM（不保存）</b></td><td>故意做成随时可改</td></tr>
+<tr><td>0 / 1 / 2</td><td>固件主/次版本、END(大端标志)</td><td>未实现</td><td>我们的版本在 3/4</td></tr>
+<tr><td>78 ~ 83 出厂参数</td><td>有</td><td>未实现</td><td></td></tr>
+<tr><td>RESET</td><td>0x0A（重置圈数）</td><td><b>0x06（恢复出厂，擦配置）</b></td><td>见 6.6</td></tr>
+<tr><td>扩展功能</td><td>无</td><td><b>力控 / LED / 上电位置 / 总线驱动模式 / 行程重映射 / 调试旋钮（73-127）</b></td><td>我们的增量</td></tr>
+</tbody></table>
+<blockquote>一句话：**内存表（地址+含义）我们是照飞特 SCSCL 做的，协议帧格式也一样；</blockquote>
+<blockquote>但分辨率、PID 的 I 项、37/39 的用途、以及一大堆扩展是我们自己的**。</blockquote>
+<blockquote>用飞特原厂上位机/驱动器时，安全的做法是只用"7.6 里标'完全一致'的那批"，</blockquote>
+<blockquote>别去碰 37/39/73+ 这些我们改过语义的地址。</blockquote>
+<h3 id="s7">7.7 掉电保存清单（写进 Flash 的寄存器）</h3>
+<p><code>5, 6, 9, 10, 11, 12, 13, 16, 17, 21, 22, 23, 24, 26, 27, 29, 33, 40, 41, 48, 73, 74, 75, 76, 82, 83, 84, 85, 86, 87, 88, 89</code></p>
+<p>（固件里叫 <code>cfg_regs[]</code>；改这些会触发一次 Flash 保存。）</p>
+<hr>
+<h2 id="s7">8. 常见问题</h2>
+<p><b>Q1. 总线上扫不到舵机？</b></p>
+<p>依次查：舵机 6~9 V 有没有上电 → 信号线有没有接到适配器 → 波特率是不是 1 M</p>
+<p>→ 总线驱动模式(76) 是不是 1 → 一颗一颗单独试。</p>
+<p><b>Q2. 上位机显示"离线"？</b></p>
+<p>同上；另外刷新线程读不到会把它标成离线，点那一行的【读一下】可以再确认一次。</p>
+<p><b>Q3. 舵机抖动 / 有电流声？</b></p>
+<p>先试 PWM 频率档（87）：改成 2（40 kHz）；再调 P/D、速度阻尼（37）。</p>
+<p><b>Q4. 上电就想让它到某个位置？</b></p>
+<p>见 4.4：拖到位 → 【把当前位置设为上电位置】。</p>
+<p><b>Q5. 力矩模式怎么用？</b></p>
+<p>模式切到 3（力矩），然后写 42-43 = 目标电流（带符号 mA）。</p>
+<p>⚠ 空载时会一直加速到反电动势等于电源电压 —— 手里握住轴，或先把力矩软限速(126) 调低。</p>
+<p><b>Q6. 为什么读角度"要先失电"？（原厂固件的毛病）</b></p>
+<p>我们的固件没有这个限制：上电即输出绝对位置，随时可读。</p>
+<p><b>Q7. 怎么自己测总线通不通（回环自测）？</b></p>
+<p>把适配器的 <b>TX 和 RX 用一根杜邦线短接</b>，跑 <code>python3 ~/loopback_test.py</code> ——</p>
+<p>能原样收回自己发的字节，就说明适配器和驱动没问题（这时<b>不要接舵机</b>）。</p>
+<hr>
+<h2 id="s8">9. 附录：常用脚本速查</h2>
+<table>
+<thead><tr>
+<th>脚本</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr><td><code>scs_gui.py</code></td><td>上位机（调试 / 总览 / 烧录）</td></tr>
+<tr><td><code>setid.py 串口 ID -1</code></td><td>只读 ID；<code>setid.py 串口 0 19</code> = 把 ID 改成 19；<code>reset</code> = 恢复出厂</td></tr>
+<tr><td><code>setreg.py 串口 ID 73=1500</code></td><td>写寄存器并读回（自动解锁）</td></tr>
+<tr><td><code>cfgsnap.py 串口 ID</code></td><td>打印配置快照</td></tr>
+<tr><td><code>restore_cfg.py 串口 ID</code></td><td>写回标准台架配置</td></tr>
+<tr><td><code>fwcheck.py ours.bin</code></td><td>比对舵机里的固件和文件是否一致</td></tr>
+<tr><td><code>flash_gui.py</code></td><td>网页版烧录工具（<code>http://127.0.0.1:8777</code>）</td></tr>
+<tr><td><code>_busprobe.py 串口</code></td><td>扫总线上所有 ID</td></tr>
+<tr><td><code>_gui_flash_test.py</code> / <code>_gui_ov_test.py</code> / <code>_gui_regs_test.py</code></td><td>界面自测（假总线 / 真机）</td></tr>
+</tbody></table>
+</body></html>

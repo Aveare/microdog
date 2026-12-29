@@ -1,0 +1,18 @@
+{
+  "file": "<WORKSPACE>\\轴承夹座\\v2\\轴承夹座_v2.step",
+  "size_bytes": 225152,
+  "schema": "CONFIG_CONTROL_DESIGN",
+  "manifold_solid_brep": 1,
+  "closed_shell": 1,
+  "advanced_face": 68,
+  "cylindrical_surface": 42,
+  "cylindrical_surface_radii": {
+    "1.65": 12,
+    "3.0": 16,
+    "12.0": 2,
+    "1.7": 8,
+    "2.65": 4
+  },
+  "note": "STEP may split one full cylinder into two half-cylinder surfaces",
+  "pass": true
+}

@@ -1,0 +1,69 @@
+{
+  "workspace": "D:\\DOG\\机械图纸",
+  "checked_at": "2026-12-29T22:37:58+08:00",
+  "platform": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "executable": "C:\\Users\\Avear\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+  },
+  "checks": {
+    "windows": true,
+    "python_ge_39": true,
+    "workspace_files_present": true,
+    "project_skills_valid": true,
+    "python_dependencies": true,
+    "solidworks_com": true
+  },
+  "dependencies": {
+    "pywin32": {
+      "ok": true,
+      "version": "312",
+      "error": null
+    },
+    "Pillow": {
+      "ok": true,
+      "version": "12.3.0",
+      "error": null
+    },
+    "numpy": {
+      "ok": true,
+      "version": "2.5.5",
+      "error": null
+    }
+  },
+  "skills": {
+    "solidworks-part-drawing-to-model": {
+      "path": ".dsh/skills/solidworks-part-drawing-to-model/SKILL.md",
+      "frontmatter_name": "solidworks-part-drawing-to-model",
+      "description_length": 158,
+      "ok": true
+    },
+    "solidworks-workspace-setup": {
+      "path": ".dsh/skills/solidworks-workspace-setup/SKILL.md",
+      "frontmatter_name": "solidworks-workspace-setup",
+      "description_length": 122,
+      "ok": true
+    }
+  },
+  "missing_files": [],
+  "solidworks": {
+    "ok": true,
+    "revision": "33.5.0",
+    "part_template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2025\\templates\\gb_part.prtdot",
+    "typelib_major": 33,
+    "wrapper_method": "gencache_generated",
+    "profile_reuse_count": 0,
+    "profile_written": true
+  },
+  "pass": true,
+  "required_checks": [
+    "windows",
+    "python_ge_39",
+    "workspace_files_present",
+    "project_skills_valid",
+    "python_dependencies",
+    "solidworks_com"
+  ]
+}

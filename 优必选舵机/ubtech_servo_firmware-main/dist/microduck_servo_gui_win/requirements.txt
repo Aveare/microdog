@@ -1,0 +1,8 @@
+# MicroDuck 舵机上位机（macOS）
+#   python3 -m pip install --user -r requirements.txt
+pyserial>=3.5
+
+# 说明：
+#   * 界面用 tkinter（python.org 版自带；Homebrew 要 brew install python-tk）
+#   * 第 3 页烧录用 openocd：brew install open-ocd
+#   * 不需要 numpy/torch/mujoco —— 这个包只管舵机总线和烧录

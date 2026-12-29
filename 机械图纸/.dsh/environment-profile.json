@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-29T22:38:02+08:00",
+  "updatedAt": "2026-12-29T22:39:18+08:00",
+  "workspaceRoot": "D:\\DOG\\机械图纸",
+  "platform": {
+    "system": "Windows",
+    "machine": "AMD64"
+  },
+  "python": {
+    "executable": "C:\\Users\\Avear\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "version": "3.12.10"
+  },
+  "solidworks": {
+    "progId": "SldWorks.Application",
+    "revision": "33.5.0",
+    "major": 33,
+    "typelibMajor": 33,
+    "typelibMinor": 0,
+    "partTemplate": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2025\\templates\\gb_part.prtdot",
+    "wrapperMethod": "gencache_cached"
+  },
+  "driver": {
+    "strategy": "pywin32-gencache",
+    "wrapperMethod": "gencache_cached",
+    "typelibGuid": "{83A33D31-27C5-11CE-BFD4-00400513BB57}",
+    "typelibMajor": 33,
+    "typelibMinor": 0,
+    "moduleFile": "C:\\Users\\Avear\\AppData\\Local\\Temp\\gen_py\\3.12\\83A33D31-27C5-11CE-BFD4-00400513BB57x0x33x0.py"
+  },
+  "driverReuseCount": 1
+}

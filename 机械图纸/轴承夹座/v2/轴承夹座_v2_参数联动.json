@@ -1,0 +1,737 @@
+{
+  "mode": "in-memory on reopened deliverable, closed without saving",
+  "phases": [
+    {
+      "phase": 1,
+      "title": "外形主参数：半宽+2、半高+2、顶面半宽+2、脚板端部+2（倒角、根部、脚板孔X、右定位面随动）",
+      "changes": [
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "主体半宽右边",
+          "from": 20.0,
+          "to": 22.0
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "主体半高上边",
+          "from": 15.0,
+          "to": 17.0
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "顶面右端半宽",
+          "from": 16.0,
+          "to": 18.0
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "脚板端面X",
+          "from": 36.0,
+          "to": 38.0
+        }
+      ],
+      "result": {
+        "bbox_mm": [
+          [
+            -22.0,
+            -17.0,
+            -18.0
+          ],
+          [
+            38.0,
+            17.0,
+            18.0
+          ]
+        ],
+        "size_mm": [
+          60.0,
+          34.0,
+          36.0
+        ],
+        "volume_mm3": 37449.9477,
+        "surface_area_mm2": 13419.7492,
+        "sketch_status": {
+          "01_外轮廓草图": 3,
+          "03_主通孔草图": 3,
+          "06_侧向通孔种子草图": 3,
+          "08_侧向沉孔种子草图": 3,
+          "11_水平M4底孔种子草图": 3,
+          "14_对角M4底孔种子草图": 3,
+          "17_脚板孔种子草图": 3
+        },
+        "feature_errors": [
+          {
+            "name": "02_主体基体_长56_厚36",
+            "type": "Extrusion",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "04_主通孔_Φ24H7_贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "05_参考轴_主孔中心Z",
+            "type": "RefAxis",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "07_侧向通孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "09_侧向沉孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "10_线性阵列_侧向阶梯孔_两列",
+            "type": "LPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "12_水平M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "13_圆周阵列_水平两孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "15_对角M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "16_圆周阵列_对角四孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "18_脚板孔种子_Φ5.3贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "19_镜向_脚板两孔_关于Front",
+            "type": "MirrorPattern",
+            "error": 0,
+            "warning": false
+          }
+        ],
+        "fails": [],
+        "pass": true
+      },
+      "dim_checks": [
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "右上倒角下缘高",
+          "expected": 13.0,
+          "actual": 13.0,
+          "pass": true
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "根部上起点X",
+          "expected": 23.0,
+          "actual": 23.0,
+          "pass": true
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "根部下起点X",
+          "expected": 23.0,
+          "actual": 23.0,
+          "pass": true
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "底面右端半宽",
+          "expected": 18.0,
+          "actual": 18.0,
+          "pass": true
+        },
+        {
+          "target": "定位面_右端X正20",
+          "dimension": "右端定位面距离",
+          "expected": 22.0,
+          "actual": 22.0,
+          "pass": true
+        },
+        {
+          "target": "17_脚板孔种子草图",
+          "dimension": "脚板孔心X",
+          "expected": 30.0,
+          "actual": 30.0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "title": "深度/脚板局部（承接1）：主体深度36→40、脚板半厚3.5→4.5、根部起点高4.5→6（前定位面随深度）",
+      "changes": [
+        {
+          "target": "02_主体基体_长56_厚36",
+          "dimension": "主体深度",
+          "from": 36.0,
+          "to": 40.0
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "脚板上表面半厚",
+          "from": 3.5,
+          "to": 4.5
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "根部上起点高",
+          "from": 4.5,
+          "to": 6.0
+        }
+      ],
+      "result": {
+        "bbox_mm": [
+          [
+            -22.0,
+            -17.0,
+            -20.0
+          ],
+          [
+            38.0,
+            17.0,
+            20.0
+          ]
+        ],
+        "size_mm": [
+          60.0,
+          34.0,
+          40.0
+        ],
+        "volume_mm3": 43190.006,
+        "surface_area_mm2": 14583.8739,
+        "sketch_status": {
+          "01_外轮廓草图": 3,
+          "03_主通孔草图": 3,
+          "06_侧向通孔种子草图": 3,
+          "08_侧向沉孔种子草图": 3,
+          "11_水平M4底孔种子草图": 3,
+          "14_对角M4底孔种子草图": 3,
+          "17_脚板孔种子草图": 3
+        },
+        "feature_errors": [
+          {
+            "name": "02_主体基体_长56_厚36",
+            "type": "Extrusion",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "04_主通孔_Φ24H7_贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "05_参考轴_主孔中心Z",
+            "type": "RefAxis",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "07_侧向通孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "09_侧向沉孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "10_线性阵列_侧向阶梯孔_两列",
+            "type": "LPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "12_水平M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "13_圆周阵列_水平两孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "15_对角M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "16_圆周阵列_对角四孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "18_脚板孔种子_Φ5.3贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "19_镜向_脚板两孔_关于Front",
+            "type": "MirrorPattern",
+            "error": 0,
+            "warning": false
+          }
+        ],
+        "fails": [],
+        "pass": true
+      },
+      "dim_checks": [
+        {
+          "target": "02_主体基体_长56_厚36",
+          "dimension": "主体深度",
+          "expected": 40.0,
+          "actual": 40.0,
+          "pass": true
+        },
+        {
+          "target": "定位面_前端Z正18",
+          "dimension": "前端定位面距离",
+          "expected": 20.0,
+          "actual": 20.0,
+          "pass": true
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "根部上起点X",
+          "expected": 23.5,
+          "actual": 23.5,
+          "pass": true
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "根部下起点X",
+          "expected": 23.5,
+          "actual": 23.5,
+          "pass": true
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "脚板下表面半厚",
+          "expected": 4.5,
+          "actual": 4.5,
+          "pass": true
+        },
+        {
+          "target": "01_外轮廓草图",
+          "dimension": "根部下起点高",
+          "expected": 6.0,
+          "actual": 6.0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "title": "孔系主参数（承接2）：主孔Φ24→26、M4节圆半径16→18、水平底孔Φ3.3→3.5、脚板孔径Φ5.3→6.0",
+      "changes": [
+        {
+          "target": "03_主通孔草图",
+          "dimension": "主孔径",
+          "from": 24.0,
+          "to": 26.0
+        },
+        {
+          "target": "11_水平M4底孔种子草图",
+          "dimension": "节圆半径",
+          "from": 16.0,
+          "to": 18.0
+        },
+        {
+          "target": "11_水平M4底孔种子草图",
+          "dimension": "水平底孔径",
+          "from": 3.3,
+          "to": 3.5
+        },
+        {
+          "target": "17_脚板孔种子草图",
+          "dimension": "脚板孔径",
+          "from": 5.3,
+          "to": 6.0
+        }
+      ],
+      "result": {
+        "bbox_mm": [
+          [
+            -22.0,
+            -17.0,
+            -20.0
+          ],
+          [
+            38.0,
+            17.0,
+            20.0
+          ]
+        ],
+        "size_mm": [
+          60.0,
+          34.0,
+          40.0
+        ],
+        "volume_mm3": 40165.4621,
+        "surface_area_mm2": 14545.4258,
+        "sketch_status": {
+          "01_外轮廓草图": 3,
+          "03_主通孔草图": 3,
+          "06_侧向通孔种子草图": 3,
+          "08_侧向沉孔种子草图": 3,
+          "11_水平M4底孔种子草图": 3,
+          "14_对角M4底孔种子草图": 3,
+          "17_脚板孔种子草图": 3
+        },
+        "feature_errors": [
+          {
+            "name": "02_主体基体_长56_厚36",
+            "type": "Extrusion",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "04_主通孔_Φ24H7_贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "05_参考轴_主孔中心Z",
+            "type": "RefAxis",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "07_侧向通孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "09_侧向沉孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "10_线性阵列_侧向阶梯孔_两列",
+            "type": "LPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "12_水平M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "13_圆周阵列_水平两孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "15_对角M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "16_圆周阵列_对角四孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "18_脚板孔种子_Φ5.3贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "19_镜向_脚板两孔_关于Front",
+            "type": "MirrorPattern",
+            "error": 0,
+            "warning": false
+          }
+        ],
+        "fails": [],
+        "pass": true
+      },
+      "dim_checks": [
+        {
+          "target": "03_主通孔草图",
+          "dimension": "主孔径",
+          "expected": 26.0,
+          "actual": 26.0,
+          "pass": true
+        },
+        {
+          "target": "11_水平M4底孔种子草图",
+          "dimension": "节圆半径",
+          "expected": 18.0,
+          "actual": 18.0,
+          "pass": true
+        },
+        {
+          "target": "11_水平M4底孔种子草图",
+          "dimension": "水平底孔径",
+          "expected": 3.5,
+          "actual": 3.5,
+          "pass": true
+        },
+        {
+          "target": "14_对角M4底孔种子草图",
+          "dimension": "对角底孔径",
+          "expected": 3.5,
+          "actual": 3.5,
+          "pass": true
+        },
+        {
+          "target": "14_对角M4底孔种子草图",
+          "dimension": "对角孔X",
+          "expected": 12.727922061357857,
+          "actual": 12.7279,
+          "pass": true
+        },
+        {
+          "target": "14_对角M4底孔种子草图",
+          "dimension": "对角孔Y",
+          "expected": 12.727922061357857,
+          "actual": 12.7279,
+          "pass": true
+        },
+        {
+          "target": "17_脚板孔种子草图",
+          "dimension": "脚板孔径",
+          "expected": 6.0,
+          "actual": 6.0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "title": "对称/阵列种子（承接3）：侧孔排距15→18、列中心5→6、通孔径3.4→3.8、沉孔径6→6.4；沉孔种子与圆周阵列随动",
+      "changes": [
+        {
+          "target": "06_侧向通孔种子草图",
+          "dimension": "侧向孔排距",
+          "from": 15.0,
+          "to": 18.0
+        },
+        {
+          "target": "06_侧向通孔种子草图",
+          "dimension": "侧向孔列中心距",
+          "from": 5.0,
+          "to": 6.0
+        },
+        {
+          "target": "06_侧向通孔种子草图",
+          "dimension": "侧向底孔径",
+          "from": 3.4,
+          "to": 3.8
+        },
+        {
+          "target": "08_侧向沉孔种子草图",
+          "dimension": "沉孔径",
+          "from": 6.0,
+          "to": 6.4
+        }
+      ],
+      "result": {
+        "bbox_mm": [
+          [
+            -22.0,
+            -17.0,
+            -20.0
+          ],
+          [
+            38.0,
+            17.0,
+            20.0
+          ]
+        ],
+        "size_mm": [
+          60.0,
+          34.0,
+          40.0
+        ],
+        "volume_mm3": 39514.039,
+        "surface_area_mm2": 14750.0484,
+        "sketch_status": {
+          "01_外轮廓草图": 3,
+          "03_主通孔草图": 3,
+          "06_侧向通孔种子草图": 3,
+          "08_侧向沉孔种子草图": 3,
+          "11_水平M4底孔种子草图": 3,
+          "14_对角M4底孔种子草图": 3,
+          "17_脚板孔种子草图": 3
+        },
+        "feature_errors": [
+          {
+            "name": "02_主体基体_长56_厚36",
+            "type": "Extrusion",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "04_主通孔_Φ24H7_贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "05_参考轴_主孔中心Z",
+            "type": "RefAxis",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "07_侧向通孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "09_侧向沉孔种子_上下两孔",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "10_线性阵列_侧向阶梯孔_两列",
+            "type": "LPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "12_水平M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "13_圆周阵列_水平两孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "15_对角M4底孔种子_Φ3.3深10",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "16_圆周阵列_对角四孔",
+            "type": "CirPattern",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "18_脚板孔种子_Φ5.3贯穿",
+            "type": "ICE",
+            "error": 0,
+            "warning": false
+          },
+          {
+            "name": "19_镜向_脚板两孔_关于Front",
+            "type": "MirrorPattern",
+            "error": 0,
+            "warning": false
+          }
+        ],
+        "fails": [],
+        "pass": true
+      },
+      "dim_checks": [
+        {
+          "target": "06_侧向通孔种子草图",
+          "dimension": "侧向底孔径",
+          "expected": 3.8,
+          "actual": 3.8,
+          "pass": true
+        },
+        {
+          "target": "06_侧向通孔种子草图",
+          "dimension": "侧向孔排距",
+          "expected": 18.0,
+          "actual": 18.0,
+          "pass": true
+        },
+        {
+          "target": "06_侧向通孔种子草图",
+          "dimension": "侧向孔列中心距",
+          "expected": 6.0,
+          "actual": 6.0,
+          "pass": true
+        },
+        {
+          "target": "08_侧向沉孔种子草图",
+          "dimension": "沉孔径",
+          "expected": 6.4,
+          "actual": 6.4,
+          "pass": true
+        },
+        {
+          "target": "08_侧向沉孔种子草图",
+          "dimension": "沉孔排距",
+          "expected": 18.0,
+          "actual": 18.0,
+          "pass": true
+        },
+        {
+          "target": "08_侧向沉孔种子草图",
+          "dimension": "沉孔列中心距",
+          "expected": 6.0,
+          "actual": 6.0,
+          "pass": true
+        },
+        {
+          "target": "08_侧向沉孔种子草图",
+          "dimension": "沉孔对称轴长",
+          "expected": 12.0,
+          "actual": 12.0,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "pass": true,
+  "file_sha256_before": "27aefd79b8a94f15219a596601639520683dfe0cc3acac687c186f6da0dd9801",
+  "file_sha256_after": "27aefd79b8a94f15219a596601639520683dfe0cc3acac687c186f6da0dd9801",
+  "file_unchanged": true
+}

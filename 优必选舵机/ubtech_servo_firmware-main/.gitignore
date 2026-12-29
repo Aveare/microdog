@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编译中间产物（firmware/ 的产物另见 dist/）
+*.elf
+*.o
+*.map
+build/*.spec
+firmware/fw.bin
+
+# 烧录/调试时生成的临时文件
+*.log
+_selftest_result.txt
+__snapshot__/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

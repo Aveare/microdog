@@ -1,0 +1,12 @@
+# 这个仓库要同时在 macOS 和 Windows 上用，而且 shell / .command / .tcl
+# 必须保持 LF —— 否则 macOS 上会报 `bad interpreter: ...^M`。
+* text=auto eol=lf
+
+# Windows 批处理反而要 CRLF
+*.bat text eol=crlf
+
+# 二进制（别做任何换行/文本处理）
+*.bin binary
+*.zip binary
+*.elf binary
+*.app binary

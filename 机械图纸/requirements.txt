@@ -1,0 +1,4 @@
+# Tested with Python 3.9.12 x64 on Windows; newer compatible releases may also work.
+pywin32>=302
+Pillow>=9.0.1
+numpy>=1.21.5

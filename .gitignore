@@ -1,0 +1,19 @@
+# Third-party reference downloads (>1.4 GB, exceeds GitHub file/repo limits; URLs listed in README.md)
+参考/
+
+# Redundant archives & temporary files
+*.zip
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Uncompressed BMP duplicates (lossless PNG previews are tracked)
+dog基础/microduck_dog_cad/review/*.bmp
+
+# Raw un-normalized SolidWorks STLs (normalized meter-scale ROS/MuJoCo STLs in urdf/meshes_ros/ are tracked)
+urdf/meshes/

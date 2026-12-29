@@ -1,0 +1,43 @@
+{
+  "package": "DSH SolidWorks 零件图转模型工作区",
+  "version": "1.2.0",
+  "released": "2026-12-22",
+  "scope": "project-local",
+  "skills": [
+    {
+      "name": "solidworks-part-drawing-to-model",
+      "version": "1.2.0",
+      "purpose": "自动处理机械零件图转原生 SolidWorks 参数化模型"
+    },
+    {
+      "name": "solidworks-workspace-setup",
+      "version": "1.2.0",
+      "purpose": "首次安装/环境自检，仅在工作区内生效"
+    }
+  ],
+  "tested_with": {
+    "os": "Windows x64",
+    "dsh": "0.3.0-rc.3",
+    "solidworks_baseline": "SolidWorks 2020 SP0 (COM typelib 28.0.0) — 唯一实机回归基线",
+    "python": "3.9.12",
+    "pywin32": "302",
+    "Pillow": "9.0.1",
+    "numpy": "1.21.5"
+  },
+  "compatibility": {
+    "runtime_selection": "读取本机 SolidWorks RevisionNumber，按主版本动态加载 pywin32 gencache typelib；不再只写死28",
+    "target": "Windows桌面版SolidWorks（具COM自动化）；其他版本为自适应支持，未逐版实机验证",
+    "unsupported": "非Windows、仅查看器/纯云端无COM、无法提供SolidWorks许可或Python包的环境"
+  },
+  "local_profile": {
+    "path_when_installed": ".dsh/environment-profile.json",
+    "included_in_zip": false,
+    "policy": "每台机器安装/首次使用时生成；下次按本机成功驱动复用；版本/环境变化自动重探并更新"
+  },
+  "distribution": {
+    "format": "flat-root ZIP; archive root is the workspace root",
+    "activation": "新建空白DSH工作区→上传ZIP→发送固定安装指令→助手解压到工作区根并运行 workspace_doctor --install→新会话使用",
+    "no_manual_unzip_required": true
+  },
+  "reference_example": "轴承夹座 v2（原生圆周阵列/线性阵列/镜像 + 参数联动）"
+}
