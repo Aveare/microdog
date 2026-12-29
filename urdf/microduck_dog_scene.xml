@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="microduck_dog">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="135" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+  <default>
+    <joint damping="0.35" armature="0.005" frictionloss="0.02"/>
+    <geom condim="3" friction="1.0 0.005 0.0001"/>
+    <position kp="18.0" kv="0.8" forcerange="-2.000000 2.000000"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 2.0" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    <body name="base_link" pos="0 0 0.182655">
+      <freejoint name="root"/>
+      <inertial pos="0.000000 0.000000 0.000000" mass="0.780000" diaginertia="1.170000e-03 3.978000e-03 4.680000e-03"/>
+      <geom name="trunk_geom" type="box" size="0.120000 0.060000 0.030000" rgba="0.18 0.20 0.24 1"/>
+      <geom name="front_indicator" type="box" pos="0.115000 0 0.034000" size="0.006 0.036000 0.004" rgba="0.92 0.45 0.15 1" contype="0" conaffinity="0"/>
+      <site name="imu_site" pos="0.020000 0.000000 0.015000" size="0.01" rgba="0.15 0.72 0.35 1"/>
+      <body name="FL_hip" pos="0.110000 0.055000 0.000000">
+        <inertial pos="0 0.022000 0" mass="0.080000" diaginertia="1.936000e-05 2.318000e-05 2.318000e-05"/>
+        <joint name="FL_hip_joint" type="hinge" axis="1 0 0" range="-0.600000 0.600000"/>
+        <geom name="FL_hip_geom" type="cylinder" pos="0 0.019250 0" euler="0 1.570796 0" size="0.022000 0.0225" rgba="0.16 0.48 0.82 1" contype="0" conaffinity="0"/>
+        <body name="FL_thigh" pos="0 0.055000 0">
+          <inertial pos="0 0 -0.025000" mass="0.120000" diaginertia="1.150900e-04 1.180900e-04 1.268000e-05"/>
+          <joint name="FL_thigh_joint" type="hinge" axis="0 1 0" range="-1.500000 2.200000"/>
+          <geom name="FL_thigh_geom" type="box" pos="0 0 -0.052500" size="0.014000 0.011000 0.052500" rgba="0.72 0.75 0.78 1"/>
+          <body name="FL_calf" pos="0 0 -0.105000">
+            <inertial pos="0 0 -0.045000" mass="0.035000" diaginertia="3.303125e-05 3.303125e-05 1.750000e-06"/>
+            <joint name="FL_calf_joint" type="hinge" axis="0 1 0" range="-2.500000 -0.350000"/>
+            <geom name="FL_calf_geom" type="cylinder" pos="0 0 -0.052500" size="0.010000 0.052500" rgba="0.92 0.45 0.15 1"/>
+            <geom name="FL_foot_geom" type="sphere" pos="0 0 -0.105000" size="0.014000" rgba="0.10 0.10 0.10 1" mass="0.010000"/>
+          </body>
+        </body>
+      </body>
+      <body name="FR_hip" pos="0.110000 -0.055000 0.000000">
+        <inertial pos="0 -0.022000 0" mass="0.080000" diaginertia="1.936000e-05 2.318000e-05 2.318000e-05"/>
+        <joint name="FR_hip_joint" type="hinge" axis="1 0 0" range="-0.600000 0.600000"/>
+        <geom name="FR_hip_geom" type="cylinder" pos="0 -0.019250 0" euler="0 1.570796 0" size="0.022000 0.0225" rgba="0.16 0.48 0.82 1" contype="0" conaffinity="0"/>
+        <body name="FR_thigh" pos="0 -0.055000 0">
+          <inertial pos="0 0 -0.025000" mass="0.120000" diaginertia="1.150900e-04 1.180900e-04 1.268000e-05"/>
+          <joint name="FR_thigh_joint" type="hinge" axis="0 1 0" range="-1.500000 2.200000"/>
+          <geom name="FR_thigh_geom" type="box" pos="0 0 -0.052500" size="0.014000 0.011000 0.052500" rgba="0.72 0.75 0.78 1"/>
+          <body name="FR_calf" pos="0 0 -0.105000">
+            <inertial pos="0 0 -0.045000" mass="0.035000" diaginertia="3.303125e-05 3.303125e-05 1.750000e-06"/>
+            <joint name="FR_calf_joint" type="hinge" axis="0 1 0" range="-2.500000 -0.350000"/>
+            <geom name="FR_calf_geom" type="cylinder" pos="0 0 -0.052500" size="0.010000 0.052500" rgba="0.92 0.45 0.15 1"/>
+            <geom name="FR_foot_geom" type="sphere" pos="0 0 -0.105000" size="0.014000" rgba="0.10 0.10 0.10 1" mass="0.010000"/>
+          </body>
+        </body>
+      </body>
+      <body name="RL_hip" pos="-0.110000 0.055000 0.000000">
+        <inertial pos="0 0.022000 0" mass="0.080000" diaginertia="1.936000e-05 2.318000e-05 2.318000e-05"/>
+        <joint name="RL_hip_joint" type="hinge" axis="1 0 0" range="-0.600000 0.600000"/>
+        <geom name="RL_hip_geom" type="cylinder" pos="0 0.019250 0" euler="0 1.570796 0" size="0.022000 0.0225" rgba="0.16 0.48 0.82 1" contype="0" conaffinity="0"/>
+        <body name="RL_thigh" pos="0 0.055000 0">
+          <inertial pos="0 0 -0.025000" mass="0.120000" diaginertia="1.150900e-04 1.180900e-04 1.268000e-05"/>
+          <joint name="RL_thigh_joint" type="hinge" axis="0 1 0" range="-1.500000 2.200000"/>
+          <geom name="RL_thigh_geom" type="box" pos="0 0 -0.052500" size="0.014000 0.011000 0.052500" rgba="0.72 0.75 0.78 1"/>
+          <body name="RL_calf" pos="0 0 -0.105000">
+            <inertial pos="0 0 -0.045000" mass="0.035000" diaginertia="3.303125e-05 3.303125e-05 1.750000e-06"/>
+            <joint name="RL_calf_joint" type="hinge" axis="0 1 0" range="-2.500000 -0.350000"/>
+            <geom name="RL_calf_geom" type="cylinder" pos="0 0 -0.052500" size="0.010000 0.052500" rgba="0.92 0.45 0.15 1"/>
+            <geom name="RL_foot_geom" type="sphere" pos="0 0 -0.105000" size="0.014000" rgba="0.10 0.10 0.10 1" mass="0.010000"/>
+          </body>
+        </body>
+      </body>
+      <body name="RR_hip" pos="-0.110000 -0.055000 0.000000">
+        <inertial pos="0 -0.022000 0" mass="0.080000" diaginertia="1.936000e-05 2.318000e-05 2.318000e-05"/>
+        <joint name="RR_hip_joint" type="hinge" axis="1 0 0" range="-0.600000 0.600000"/>
+        <geom name="RR_hip_geom" type="cylinder" pos="0 -0.019250 0" euler="0 1.570796 0" size="0.022000 0.0225" rgba="0.16 0.48 0.82 1" contype="0" conaffinity="0"/>
+        <body name="RR_thigh" pos="0 -0.055000 0">
+          <inertial pos="0 0 -0.025000" mass="0.120000" diaginertia="1.150900e-04 1.180900e-04 1.268000e-05"/>
+          <joint name="RR_thigh_joint" type="hinge" axis="0 1 0" range="-1.500000 2.200000"/>
+          <geom name="RR_thigh_geom" type="box" pos="0 0 -0.052500" size="0.014000 0.011000 0.052500" rgba="0.72 0.75 0.78 1"/>
+          <body name="RR_calf" pos="0 0 -0.105000">
+            <inertial pos="0 0 -0.045000" mass="0.035000" diaginertia="3.303125e-05 3.303125e-05 1.750000e-06"/>
+            <joint name="RR_calf_joint" type="hinge" axis="0 1 0" range="-2.500000 -0.350000"/>
+            <geom name="RR_calf_geom" type="cylinder" pos="0 0 -0.052500" size="0.010000 0.052500" rgba="0.92 0.45 0.15 1"/>
+            <geom name="RR_foot_geom" type="sphere" pos="0 0 -0.105000" size="0.014000" rgba="0.10 0.10 0.10 1" mass="0.010000"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="FL_hip_act" joint="FL_hip_joint" ctrlrange="-0.600000 0.600000"/>
+    <position name="FL_thigh_act" joint="FL_thigh_joint" ctrlrange="-1.500000 2.200000"/>
+    <position name="FL_calf_act" joint="FL_calf_joint" ctrlrange="-2.500000 -0.350000"/>
+    <position name="FR_hip_act" joint="FR_hip_joint" ctrlrange="-0.600000 0.600000"/>
+    <position name="FR_thigh_act" joint="FR_thigh_joint" ctrlrange="-1.500000 2.200000"/>
+    <position name="FR_calf_act" joint="FR_calf_joint" ctrlrange="-2.500000 -0.350000"/>
+    <position name="RL_hip_act" joint="RL_hip_joint" ctrlrange="-0.600000 0.600000"/>
+    <position name="RL_thigh_act" joint="RL_thigh_joint" ctrlrange="-1.500000 2.200000"/>
+    <position name="RL_calf_act" joint="RL_calf_joint" ctrlrange="-2.500000 -0.350000"/>
+    <position name="RR_hip_act" joint="RR_hip_joint" ctrlrange="-0.600000 0.600000"/>
+    <position name="RR_thigh_act" joint="RR_thigh_joint" ctrlrange="-1.500000 2.200000"/>
+    <position name="RR_calf_act" joint="RR_calf_joint" ctrlrange="-2.500000 -0.350000"/>
+  </actuator>
+  <sensor>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <accelerometer name="imu_acc" site="imu_site"/>
+    <framequat name="imu_quat" objtype="site" objname="imu_site"/>
+  </sensor>
+  <keyframe>
+    <key name="home" qpos="0 0 0.182655 1 0 0 0 0 0.75 -1.5 0 0.75 -1.5 0 0.75 -1.5 0 0.75 -1.5" ctrl="0 0.75 -1.5 0 0.75 -1.5 0 0.75 -1.5 0 0.75 -1.5"/>
+  </keyframe>
+</mujoco>

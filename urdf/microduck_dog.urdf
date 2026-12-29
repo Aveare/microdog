@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="microduck_dog">
+  <material name="chassis_dark">
+    <color rgba="0.18 0.20 0.24 1.0"/>
+  </material>
+  <material name="servo_blue">
+    <color rgba="0.16 0.48 0.82 1.0"/>
+  </material>
+  <material name="thigh_grey">
+    <color rgba="0.72 0.75 0.78 1.0"/>
+  </material>
+  <material name="calf_orange">
+    <color rgba="0.92 0.45 0.15 1.0"/>
+  </material>
+  <material name="foot_rubber">
+    <color rgba="0.10 0.10 0.10 1.0"/>
+  </material>
+  <material name="imu_green">
+    <color rgba="0.15 0.72 0.35 1.0"/>
+  </material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.780000"/>
+      <inertia ixx="1.170000e-03" ixy="0" ixz="0" iyy="3.978000e-03" iyz="0" izz="4.680000e-03"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.240000 0.120000 0.060000"/>
+      </geometry>
+      <material name="chassis_dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.240000 0.120000 0.060000"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.115000 0 0.034000" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.012 0.072000 0.008"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+  </link>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.005000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.022 0.022 0.006"/>
+      </geometry>
+      <material name="imu_green"/>
+    </visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.020000 0.000000 0.015000" rpy="0 0 0"/>
+  </joint>
+  <link name="FL_hip">
+    <inertial>
+      <origin xyz="0.000000 0.022000 0.000000" rpy="0 0 0"/>
+      <mass value="0.080000"/>
+      <inertia ixx="1.936000e-05" ixy="0" ixz="0" iyy="2.318000e-05" iyz="0" izz="2.318000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="FL_hip"/>
+    <origin xyz="0.110000 0.055000 0.000000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.600000" upper="0.600000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="FL_thigh">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.025000" rpy="0 0 0"/>
+      <mass value="0.120000"/>
+      <inertia ixx="1.150900e-04" ixy="0" ixz="0" iyy="1.180900e-04" iyz="0" izz="1.268000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_thigh_joint" type="revolute">
+    <parent link="FL_hip"/>
+    <child link="FL_thigh"/>
+    <origin xyz="0 0.055000 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.500000" upper="2.200000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="FL_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.045000" rpy="0 0 0"/>
+      <mass value="0.035000"/>
+      <inertia ixx="3.303125e-05" ixy="0" ixz="0" iyy="3.303125e-05" iyz="0" izz="1.750000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_calf_joint" type="revolute">
+    <parent link="FL_thigh"/>
+    <child link="FL_calf"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.500000" upper="-0.350000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="FL_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+      <material name="foot_rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_foot_fixed" type="fixed">
+    <parent link="FL_calf"/>
+    <child link="FL_foot"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+  </joint>
+  <link name="FR_hip">
+    <inertial>
+      <origin xyz="0.000000 -0.022000 0.000000" rpy="0 0 0"/>
+      <mass value="0.080000"/>
+      <inertia ixx="1.936000e-05" ixy="0" ixz="0" iyy="2.318000e-05" iyz="0" izz="2.318000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="FR_hip"/>
+    <origin xyz="0.110000 -0.055000 0.000000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.600000" upper="0.600000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="FR_thigh">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.025000" rpy="0 0 0"/>
+      <mass value="0.120000"/>
+      <inertia ixx="1.150900e-04" ixy="0" ixz="0" iyy="1.180900e-04" iyz="0" izz="1.268000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_thigh_joint" type="revolute">
+    <parent link="FR_hip"/>
+    <child link="FR_thigh"/>
+    <origin xyz="0 -0.055000 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.500000" upper="2.200000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="FR_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.045000" rpy="0 0 0"/>
+      <mass value="0.035000"/>
+      <inertia ixx="3.303125e-05" ixy="0" ixz="0" iyy="3.303125e-05" iyz="0" izz="1.750000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_calf_joint" type="revolute">
+    <parent link="FR_thigh"/>
+    <child link="FR_calf"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.500000" upper="-0.350000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="FR_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+      <material name="foot_rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_foot_fixed" type="fixed">
+    <parent link="FR_calf"/>
+    <child link="FR_foot"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+  </joint>
+  <link name="RL_hip">
+    <inertial>
+      <origin xyz="0.000000 0.022000 0.000000" rpy="0 0 0"/>
+      <mass value="0.080000"/>
+      <inertia ixx="1.936000e-05" ixy="0" ixz="0" iyy="2.318000e-05" iyz="0" izz="2.318000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="RL_hip"/>
+    <origin xyz="-0.110000 0.055000 0.000000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.600000" upper="0.600000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="RL_thigh">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.025000" rpy="0 0 0"/>
+      <mass value="0.120000"/>
+      <inertia ixx="1.150900e-04" ixy="0" ixz="0" iyy="1.180900e-04" iyz="0" izz="1.268000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_thigh_joint" type="revolute">
+    <parent link="RL_hip"/>
+    <child link="RL_thigh"/>
+    <origin xyz="0 0.055000 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.500000" upper="2.200000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="RL_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.045000" rpy="0 0 0"/>
+      <mass value="0.035000"/>
+      <inertia ixx="3.303125e-05" ixy="0" ixz="0" iyy="3.303125e-05" iyz="0" izz="1.750000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_calf_joint" type="revolute">
+    <parent link="RL_thigh"/>
+    <child link="RL_calf"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.500000" upper="-0.350000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="RL_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+      <material name="foot_rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_foot_fixed" type="fixed">
+    <parent link="RL_calf"/>
+    <child link="RL_foot"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+  </joint>
+  <link name="RR_hip">
+    <inertial>
+      <origin xyz="0.000000 -0.022000 0.000000" rpy="0 0 0"/>
+      <mass value="0.080000"/>
+      <inertia ixx="1.936000e-05" ixy="0" ixz="0" iyy="2.318000e-05" iyz="0" izz="2.318000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.019250 0" rpy="0 1.570796 0"/>
+      <geometry>
+        <cylinder radius="0.022000" length="0.045"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="RR_hip"/>
+    <origin xyz="-0.110000 -0.055000 0.000000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.600000" upper="0.600000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="RR_thigh">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.025000" rpy="0 0 0"/>
+      <mass value="0.120000"/>
+      <inertia ixx="1.150900e-04" ixy="0" ixz="0" iyy="1.180900e-04" iyz="0" izz="1.268000e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028000 0.022000 0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_thigh_joint" type="revolute">
+    <parent link="RR_hip"/>
+    <child link="RR_thigh"/>
+    <origin xyz="0 -0.055000 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.500000" upper="2.200000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="RR_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.045000" rpy="0 0 0"/>
+      <mass value="0.035000"/>
+      <inertia ixx="3.303125e-05" ixy="0" ixz="0" iyy="3.303125e-05" iyz="0" izz="1.750000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.052500" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010000" length="0.105000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_calf_joint" type="revolute">
+    <parent link="RR_thigh"/>
+    <child link="RR_calf"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.500000" upper="-0.350000" effort="2.000000" velocity="5.580000"/>
+    <dynamics damping="0.050000" friction="0.020000"/>
+  </joint>
+  <link name="RR_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+      <material name="foot_rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_foot_fixed" type="fixed">
+    <parent link="RR_calf"/>
+    <child link="RR_foot"/>
+    <origin xyz="0 0 -0.105000" rpy="0 0 0"/>
+  </joint>
+</robot>

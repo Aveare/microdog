@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="microduck_dog_v5">
+  <material name="chassis_dark">
+    <color rgba="0.16 0.18 0.21 1"/>
+  </material>
+  <material name="standoff_silver">
+    <color rgba="0.75 0.77 0.80 1"/>
+  </material>
+  <material name="hip_blue">
+    <color rgba="0.13 0.40 0.73 1"/>
+  </material>
+  <material name="thigh_grey">
+    <color rgba="0.72 0.75 0.78 1"/>
+  </material>
+  <material name="calf_orange">
+    <color rgba="0.91 0.42 0.14 1"/>
+  </material>
+  <material name="crank_gold">
+    <color rgba="0.83 0.63 0.14 1"/>
+  </material>
+  <material name="rod_dark">
+    <color rgba="0.25 0.28 0.32 1"/>
+  </material>
+  <material name="bearing_steel">
+    <color rgba="0.78 0.82 0.85 1"/>
+  </material>
+  <material name="servo_grey">
+    <color rgba="0.74 0.76 0.82 1"/>
+  </material>
+  <material name="foot_black">
+    <color rgba="0.12 0.13 0.14 1"/>
+  </material>
+  <material name="lipo_yellow">
+    <color rgba="0.90 0.72 0.13 1"/>
+  </material>
+  <material name="pcb_green">
+    <color rgba="0.12 0.48 0.24 1"/>
+  </material>
+  <material name="nano_silver">
+    <color rgba="0.55 0.58 0.62 1"/>
+  </material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.005000" rpy="0 0 0"/>
+      <mass value="0.860000"/>
+      <inertia ixx="9.919383e-04" ixy="0" ixz="0" iyy="3.685458e-03" iyz="0" izz="4.243813e-03"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 -0.000000 -0.026000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/chassis_plate.stl"/>
+      </geometry>
+      <material name="chassis_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.000000 -0.000000 0.023000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/chassis_plate.stl"/>
+      </geometry>
+      <material name="chassis_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.050000 0.044000 -0.023000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/chassis_standoff.stl"/>
+      </geometry>
+      <material name="standoff_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.050000 -0.044000 -0.023000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/chassis_standoff.stl"/>
+      </geometry>
+      <material name="standoff_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="0.050000 0.044000 -0.023000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/chassis_standoff.stl"/>
+      </geometry>
+      <material name="standoff_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="0.050000 -0.044000 -0.023000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/chassis_standoff.stl"/>
+      </geometry>
+      <material name="standoff_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="0.000000 -0.000000 -0.023000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/battery_4s_lipo.stl"/>
+      </geometry>
+      <material name="lipo_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.220 0.104 0.052"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.020000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.056 0 0.032" rpy="0 0 0"/>
+  </joint>
+  <link name="FL_hip">
+    <inertial>
+      <origin xyz="-0.013500 0.035000 0.000000" rpy="0 0 0"/>
+      <mass value="0.090000"/>
+      <inertia ixx="3.111750e-05" ixy="0" ixz="0" iyy="2.550000e-05" iyz="0" izz="4.311750e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="3.141593 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/hip_bracket.stl"/>
+      </geometry>
+      <material name="hip_blue"/>
+    </visual>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="FL_hip"/>
+    <origin xyz="0.103500 0.040000 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.60" upper="0.60" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="FL_thigh">
+    <inertial>
+      <origin xyz="0.000000 -0.010000 -0.042000" rpy="0 0 0"/>
+      <mass value="0.115000"/>
+      <inertia ixx="1.078125e-04" ixy="0" ixz="0" iyy="1.131696e-04" iyz="0" izz="9.669583e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.005000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/thigh_link.stl"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.002000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/bearing_f688zz.stl"/>
+      </geometry>
+      <material name="bearing_steel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.002500 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028 0.008 0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_thigh_joint" type="revolute">
+    <parent link="FL_hip"/>
+    <child link="FL_thigh"/>
+    <origin xyz="-0.013500 0.057000 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.50" upper="2.20" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="FL_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.050000" rpy="0 0 0"/>
+      <mass value="0.050000"/>
+      <inertia ixx="4.773750e-05" ixy="0" ixz="0" iyy="4.773750e-05" iyz="0" izz="3.600000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.008000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/calf_link.stl"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.012000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/foot_pad.stl"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_calf_joint" type="revolute">
+    <parent link="FL_thigh"/>
+    <child link="FL_calf"/>
+    <origin xyz="0 0.005600 -0.105" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.50" upper="-0.35" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="FL_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.012000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_foot_fixed" type="fixed">
+    <parent link="FL_calf"/>
+    <child link="FL_foot"/>
+    <origin xyz="0 0.004000 -0.105" rpy="0 0 0"/>
+  </joint>
+  <link name="FR_hip">
+    <inertial>
+      <origin xyz="-0.013500 -0.035000 0.000000" rpy="0 0 0"/>
+      <mass value="0.090000"/>
+      <inertia ixx="3.111750e-05" ixy="0" ixz="0" iyy="2.550000e-05" iyz="0" izz="4.311750e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/hip_bracket.stl"/>
+      </geometry>
+      <material name="hip_blue"/>
+    </visual>
+  </link>
+  <joint name="FR_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="FR_hip"/>
+    <origin xyz="0.103500 -0.040000 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.60" upper="0.60" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="FR_thigh">
+    <inertial>
+      <origin xyz="0.000000 0.010000 -0.042000" rpy="0 0 0"/>
+      <mass value="0.115000"/>
+      <inertia ixx="1.078125e-04" ixy="0" ixz="0" iyy="1.131696e-04" iyz="0" izz="9.669583e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.000000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/thigh_link.stl"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.002000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/bearing_f688zz.stl"/>
+      </geometry>
+      <material name="bearing_steel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.002500 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028 0.008 0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_thigh_joint" type="revolute">
+    <parent link="FR_hip"/>
+    <child link="FR_thigh"/>
+    <origin xyz="-0.013500 -0.057000 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.50" upper="2.20" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="FR_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.050000" rpy="0 0 0"/>
+      <mass value="0.050000"/>
+      <inertia ixx="4.773750e-05" ixy="0" ixz="0" iyy="4.773750e-05" iyz="0" izz="3.600000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.000000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/calf_link.stl"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.004000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/foot_pad.stl"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_calf_joint" type="revolute">
+    <parent link="FR_thigh"/>
+    <child link="FR_calf"/>
+    <origin xyz="0 -0.005600 -0.105" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.50" upper="-0.35" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="FR_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.012000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_foot_fixed" type="fixed">
+    <parent link="FR_calf"/>
+    <child link="FR_foot"/>
+    <origin xyz="0 -0.004000 -0.105" rpy="0 0 0"/>
+  </joint>
+  <link name="RL_hip">
+    <inertial>
+      <origin xyz="0.013500 0.035000 0.000000" rpy="0 0 0"/>
+      <mass value="0.090000"/>
+      <inertia ixx="3.111750e-05" ixy="0" ixz="0" iyy="2.550000e-05" iyz="0" izz="4.311750e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141593"/>
+      <geometry>
+        <mesh filename="meshes_ros/hip_bracket.stl"/>
+      </geometry>
+      <material name="hip_blue"/>
+    </visual>
+  </link>
+  <joint name="RL_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="RL_hip"/>
+    <origin xyz="-0.103500 0.040000 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.60" upper="0.60" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="RL_thigh">
+    <inertial>
+      <origin xyz="0.000000 -0.010000 -0.042000" rpy="0 0 0"/>
+      <mass value="0.115000"/>
+      <inertia ixx="1.078125e-04" ixy="0" ixz="0" iyy="1.131696e-04" iyz="0" izz="9.669583e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.005000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/thigh_link.stl"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.002000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/bearing_f688zz.stl"/>
+      </geometry>
+      <material name="bearing_steel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.002500 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028 0.008 0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_thigh_joint" type="revolute">
+    <parent link="RL_hip"/>
+    <child link="RL_thigh"/>
+    <origin xyz="0.013500 0.057000 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.50" upper="2.20" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="RL_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.050000" rpy="0 0 0"/>
+      <mass value="0.050000"/>
+      <inertia ixx="4.773750e-05" ixy="0" ixz="0" iyy="4.773750e-05" iyz="0" izz="3.600000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.008000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/calf_link.stl"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.012000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/foot_pad.stl"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_calf_joint" type="revolute">
+    <parent link="RL_thigh"/>
+    <child link="RL_calf"/>
+    <origin xyz="0 0.005600 -0.105" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.50" upper="-0.35" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="RL_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.012000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_foot_fixed" type="fixed">
+    <parent link="RL_calf"/>
+    <child link="RL_foot"/>
+    <origin xyz="0 0.004000 -0.105" rpy="0 0 0"/>
+  </joint>
+  <link name="RR_hip">
+    <inertial>
+      <origin xyz="0.013500 -0.035000 0.000000" rpy="0 0 0"/>
+      <mass value="0.090000"/>
+      <inertia ixx="3.111750e-05" ixy="0" ixz="0" iyy="2.550000e-05" iyz="0" izz="4.311750e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="3.141593 0 3.141593"/>
+      <geometry>
+        <mesh filename="meshes_ros/hip_bracket.stl"/>
+      </geometry>
+      <material name="hip_blue"/>
+    </visual>
+  </link>
+  <joint name="RR_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="RR_hip"/>
+    <origin xyz="-0.103500 -0.040000 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.60" upper="0.60" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="RR_thigh">
+    <inertial>
+      <origin xyz="0.000000 0.010000 -0.042000" rpy="0 0 0"/>
+      <mass value="0.115000"/>
+      <inertia ixx="1.078125e-04" ixy="0" ixz="0" iyy="1.131696e-04" iyz="0" izz="9.669583e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.000000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/thigh_link.stl"/>
+      </geometry>
+      <material name="thigh_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.002000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/bearing_f688zz.stl"/>
+      </geometry>
+      <material name="bearing_steel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.002500 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.028 0.008 0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_thigh_joint" type="revolute">
+    <parent link="RR_hip"/>
+    <child link="RR_thigh"/>
+    <origin xyz="0.013500 -0.057000 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.50" upper="2.20" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="RR_calf">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.050000" rpy="0 0 0"/>
+      <mass value="0.050000"/>
+      <inertia ixx="4.773750e-05" ixy="0" ixz="0" iyy="4.773750e-05" iyz="0" izz="3.600000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.000000 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/calf_link.stl"/>
+      </geometry>
+      <material name="calf_orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.004000 -0.105" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes_ros/foot_pad.stl"/>
+      </geometry>
+      <material name="foot_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0525" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_calf_joint" type="revolute">
+    <parent link="RR_thigh"/>
+    <child link="RR_calf"/>
+    <origin xyz="0 -0.005600 -0.105" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.50" upper="-0.35" effort="2.0" velocity="5.58"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="RR_foot">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.012000"/>
+      <inertia ixx="1.000000e-06" ixy="0" ixz="0" iyy="1.000000e-06" iyz="0" izz="1.000000e-06"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.014"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_foot_fixed" type="fixed">
+    <parent link="RR_calf"/>
+    <child link="RR_foot"/>
+    <origin xyz="0 -0.004000 -0.105" rpy="0 0 0"/>
+  </joint>
+</robot>
