@@ -1,0 +1,1613 @@
+{
+  "model": {
+    "title": "microduck_dog_v3.SLDASM",
+    "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\microduck_dog_v3.SLDASM",
+    "type": 2,
+    "feature_count": 88,
+    "features": [
+      {
+        "name": "收藏",
+        "type": "FavoriteFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "历史记录",
+        "type": "HistoryFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "选择集",
+        "type": "SelectionSetFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "传感器",
+        "type": "SensorFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "设计活页夹",
+        "type": "DocsFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "注解",
+        "type": "DetailCabinet",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "标注",
+        "type": "InkMarkupFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "光源与相机",
+        "type": "EnvFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "备注",
+        "type": "CommentsFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "方程式",
+        "type": "EqnFolder",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "前视基准面",
+        "type": "RefPlane",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "上视基准面",
+        "type": "RefPlane",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "右视基准面",
+        "type": "RefPlane",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "原点",
+        "type": "OriginProfileFeature",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "chassis_plate-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "chassis_plate-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "chassis_standoff-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "chassis_standoff-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "chassis_standoff-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "chassis_standoff-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "jetson_nano_4gb-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "battery_4s_lipo-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "dm_mc01_v2-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "abad_servo_mount-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "hip_bracket-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "thigh_link-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_crank_arm-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "calf_link-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "joint_pin_8mm-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_pushrod-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "foot_pad-1",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "abad_servo_mount-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "hip_bracket-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-5",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-5",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "thigh_link-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-6",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-6",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_crank_arm-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "calf_link-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "joint_pin_8mm-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_pushrod-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "foot_pad-2",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "abad_servo_mount-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-7",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-7",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "hip_bracket-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-8",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-8",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "thigh_link-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-9",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-9",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_crank_arm-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "calf_link-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "joint_pin_8mm-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_pushrod-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-5",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-6",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "foot_pad-3",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "abad_servo_mount-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-10",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-10",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "hip_bracket-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-11",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-11",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "thigh_link-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "servo_bus-12",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "20T舵盘-12",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_crank_arm-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "calf_link-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "joint_pin_8mm-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "knee_pushrod-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-7",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "linkage_pin_3mm-8",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "foot_pad-4",
+        "type": "Reference",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      },
+      {
+        "name": "配合",
+        "type": "MateGroup",
+        "error_code": 0,
+        "is_warning": false,
+        "health_status": "healthy"
+      }
+    ],
+    "faulty_features": [],
+    "warning_features": [],
+    "unknown_feature_health": []
+  },
+  "cad_spec": {
+    "units": "mm",
+    "measurement_source": "SolidWorks API GetPartBox(True) + B-Rep cylindrical faces",
+    "envelope_mm": null,
+    "holes": [],
+    "compound_holes": [],
+    "slot_arc_candidates": [],
+    "cylindrical_faces": [],
+    "errors": [],
+    "unsupported_doc_type": 2,
+    "hole_count": 0,
+    "hole_groups": []
+  },
+  "sketch_quality": null,
+  "interference": {
+    "status": "warn",
+    "interference_count": 54,
+    "items": [
+      {
+        "index": 0,
+        "name": null,
+        "volume_mm3": 2648.732148,
+        "components": [
+          {
+            "name": "calf_link-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\calf_link.SLDPRT"
+          },
+          {
+            "name": "foot_pad-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\foot_pad.SLDPRT"
+          }
+        ],
+        "volume": 2.648732148e-06
+      },
+      {
+        "index": 1,
+        "name": null,
+        "volume_mm3": 2648.732148,
+        "components": [
+          {
+            "name": "calf_link-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\calf_link.SLDPRT"
+          },
+          {
+            "name": "foot_pad-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\foot_pad.SLDPRT"
+          }
+        ],
+        "volume": 2.648732148e-06
+      },
+      {
+        "index": 2,
+        "name": null,
+        "volume_mm3": 2648.732148,
+        "components": [
+          {
+            "name": "calf_link-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\calf_link.SLDPRT"
+          },
+          {
+            "name": "foot_pad-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\foot_pad.SLDPRT"
+          }
+        ],
+        "volume": 2.648732148e-06
+      },
+      {
+        "index": 3,
+        "name": null,
+        "volume_mm3": 2648.732148,
+        "components": [
+          {
+            "name": "calf_link-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\calf_link.SLDPRT"
+          },
+          {
+            "name": "foot_pad-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\foot_pad.SLDPRT"
+          }
+        ],
+        "volume": 2.648732148e-06
+      },
+      {
+        "index": 4,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-8",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 5,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-11",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 6,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-5",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 7,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-2",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 8,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-5",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 9,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-8",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 10,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-2",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 11,
+        "name": null,
+        "volume_mm3": 359.990893,
+        "components": [
+          {
+            "name": "hip_bracket-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-11",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 3.5999089300000005e-07
+      },
+      {
+        "index": 12,
+        "name": null,
+        "volume_mm3": 268.602302,
+        "components": [
+          {
+            "name": "chassis_standoff-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.68602302e-07
+      },
+      {
+        "index": 13,
+        "name": null,
+        "volume_mm3": 268.602302,
+        "components": [
+          {
+            "name": "chassis_standoff-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.68602302e-07
+      },
+      {
+        "index": 14,
+        "name": null,
+        "volume_mm3": 268.601484,
+        "components": [
+          {
+            "name": "chassis_standoff-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.6860148400000005e-07
+      },
+      {
+        "index": 15,
+        "name": null,
+        "volume_mm3": 268.601484,
+        "components": [
+          {
+            "name": "chassis_standoff-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.6860148400000005e-07
+      },
+      {
+        "index": 16,
+        "name": null,
+        "volume_mm3": 268.600118,
+        "components": [
+          {
+            "name": "chassis_standoff-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.68600118e-07
+      },
+      {
+        "index": 17,
+        "name": null,
+        "volume_mm3": 268.600118,
+        "components": [
+          {
+            "name": "chassis_standoff-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.68600118e-07
+      },
+      {
+        "index": 18,
+        "name": null,
+        "volume_mm3": 268.597421,
+        "components": [
+          {
+            "name": "chassis_standoff-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.6859742099999997e-07
+      },
+      {
+        "index": 19,
+        "name": null,
+        "volume_mm3": 268.597421,
+        "components": [
+          {
+            "name": "chassis_standoff-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "abad_servo_mount-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\abad_servo_mount.SLDPRT"
+          }
+        ],
+        "volume": 2.6859742099999997e-07
+      },
+      {
+        "index": 20,
+        "name": null,
+        "volume_mm3": 132.095996,
+        "components": [
+          {
+            "name": "chassis_standoff-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-7",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 1.32095996e-07
+      },
+      {
+        "index": 21,
+        "name": null,
+        "volume_mm3": 132.095996,
+        "components": [
+          {
+            "name": "chassis_standoff-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-4",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 1.32095996e-07
+      },
+      {
+        "index": 22,
+        "name": null,
+        "volume_mm3": 132.094589,
+        "components": [
+          {
+            "name": "chassis_standoff-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-10",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 1.32094589e-07
+      },
+      {
+        "index": 23,
+        "name": null,
+        "volume_mm3": 132.094589,
+        "components": [
+          {
+            "name": "chassis_standoff-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-1",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 1.32094589e-07
+      },
+      {
+        "index": 24,
+        "name": null,
+        "volume_mm3": 76.362898,
+        "components": [
+          {
+            "name": "chassis_standoff-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-10",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 7.636289800000001e-08
+      },
+      {
+        "index": 25,
+        "name": null,
+        "volume_mm3": 76.362898,
+        "components": [
+          {
+            "name": "chassis_standoff-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-1",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 7.636289800000001e-08
+      },
+      {
+        "index": 26,
+        "name": null,
+        "volume_mm3": 76.362631,
+        "components": [
+          {
+            "name": "chassis_standoff-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-7",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 7.636263099999999e-08
+      },
+      {
+        "index": 27,
+        "name": null,
+        "volume_mm3": 76.362631,
+        "components": [
+          {
+            "name": "chassis_standoff-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-4",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 7.636263099999999e-08
+      },
+      {
+        "index": 28,
+        "name": null,
+        "volume_mm3": 68.923513,
+        "components": [
+          {
+            "name": "chassis_standoff-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.8923513e-08
+      },
+      {
+        "index": 29,
+        "name": null,
+        "volume_mm3": 68.922907,
+        "components": [
+          {
+            "name": "chassis_standoff-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.8922907e-08
+      },
+      {
+        "index": 30,
+        "name": null,
+        "volume_mm3": 68.922407,
+        "components": [
+          {
+            "name": "chassis_standoff-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.892240700000001e-08
+      },
+      {
+        "index": 31,
+        "name": null,
+        "volume_mm3": 68.921777,
+        "components": [
+          {
+            "name": "chassis_standoff-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.892177700000001e-08
+      },
+      {
+        "index": 32,
+        "name": null,
+        "volume_mm3": 68.920342,
+        "components": [
+          {
+            "name": "chassis_standoff-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.892034200000001e-08
+      },
+      {
+        "index": 33,
+        "name": null,
+        "volume_mm3": 68.919271,
+        "components": [
+          {
+            "name": "chassis_standoff-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.8919271e-08
+      },
+      {
+        "index": 34,
+        "name": null,
+        "volume_mm3": 68.918928,
+        "components": [
+          {
+            "name": "chassis_standoff-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.8918928e-08
+      },
+      {
+        "index": 35,
+        "name": null,
+        "volume_mm3": 68.917833,
+        "components": [
+          {
+            "name": "chassis_standoff-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "hip_bracket-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          }
+        ],
+        "volume": 6.8917833e-08
+      },
+      {
+        "index": 36,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-7",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-7",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 37,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-12",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-12",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 38,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-8",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-8",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 39,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-2",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-2",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 40,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-11",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-11",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 41,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-10",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-10",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 42,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-6",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-6",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 43,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-5",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-5",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 44,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-4",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-4",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 45,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-9",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-9",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 46,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-1",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-1",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 47,
+        "name": null,
+        "volume_mm3": 25.955839,
+        "components": [
+          {
+            "name": "servo_bus-3",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          },
+          {
+            "name": "20T舵盘-3",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\20T舵盘.SLDPRT"
+          }
+        ],
+        "volume": 2.5955839000000003e-08
+      },
+      {
+        "index": 48,
+        "name": null,
+        "volume_mm3": 16.299268,
+        "components": [
+          {
+            "name": "chassis_standoff-4",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "servo_bus-4",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 1.6299268000000002e-08
+      },
+      {
+        "index": 49,
+        "name": null,
+        "volume_mm3": 16.299268,
+        "components": [
+          {
+            "name": "chassis_standoff-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "servo_bus-7",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 1.6299268000000002e-08
+      },
+      {
+        "index": 50,
+        "name": null,
+        "volume_mm3": 16.299152,
+        "components": [
+          {
+            "name": "chassis_standoff-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "servo_bus-10",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 1.6299151999999998e-08
+      },
+      {
+        "index": 51,
+        "name": null,
+        "volume_mm3": 16.299152,
+        "components": [
+          {
+            "name": "chassis_standoff-3",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\chassis_standoff.SLDPRT"
+          },
+          {
+            "name": "servo_bus-1",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 1.6299151999999998e-08
+      },
+      {
+        "index": 52,
+        "name": null,
+        "volume_mm3": 10.998268,
+        "components": [
+          {
+            "name": "hip_bracket-2",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-6",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 1.0998268e-08
+      },
+      {
+        "index": 53,
+        "name": null,
+        "volume_mm3": 10.998268,
+        "components": [
+          {
+            "name": "hip_bracket-1",
+            "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\parts_v3\\hip_bracket.SLDPRT"
+          },
+          {
+            "name": "servo_bus-3",
+            "path": "D:\\DOG\\dog基础\\舵机模型\\servo_bus.SLDPRT"
+          }
+        ],
+        "volume": 1.0998268e-08
+      }
+    ],
+    "severity": "major",
+    "manual_review_required": true,
+    "options": {
+      "treat_subassemblies_as_components": false,
+      "treat_coincidence_as_interference": false,
+      "ignore_hidden_bodies": false,
+      "show_ignored_interferences": true,
+      "include_multibody_part_interferences": false
+    },
+    "errors": [],
+    "max_volume_mm3": 2648.732148
+  },
+  "drawing_structure": null,
+  "drawing_layout": null,
+  "previews": [
+    {
+      "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\review\\microduck_dog_v3_isometric.bmp",
+      "exists": true,
+      "size_bytes": 4800054,
+      "width": 1600,
+      "height": 1000,
+      "unique_sample_values": 567,
+      "dark_pixel_ratio": 0.4986979166666667,
+      "likely_blank": false
+    },
+    {
+      "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\review\\microduck_dog_v3_front.bmp",
+      "exists": true,
+      "size_bytes": 4800054,
+      "width": 1600,
+      "height": 1000,
+      "unique_sample_values": 230,
+      "dark_pixel_ratio": 0.4725477430555556,
+      "likely_blank": false
+    },
+    {
+      "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\review\\microduck_dog_v3_top.bmp",
+      "exists": true,
+      "size_bytes": 4800054,
+      "width": 1600,
+      "height": 1000,
+      "unique_sample_values": 696,
+      "dark_pixel_ratio": 0.6142578125,
+      "likely_blank": false
+    },
+    {
+      "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\review\\microduck_dog_v3_right.bmp",
+      "exists": true,
+      "size_bytes": 4800054,
+      "width": 1600,
+      "height": 1000,
+      "unique_sample_values": 238,
+      "dark_pixel_ratio": 0.4876302083333333,
+      "likely_blank": false
+    }
+  ],
+  "expected_outputs": [
+    {
+      "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\microduck_dog_v3.SLDASM",
+      "exists": true,
+      "size_bytes": 218629
+    },
+    {
+      "path": "D:\\DOG\\dog基础\\microduck_dog_cad\\microduck_dog_v3.STEP",
+      "exists": true,
+      "size_bytes": 776066
+    }
+  ],
+  "checks": {
+    "rebuild_succeeded": true,
+    "model_available": true,
+    "previews_created": true,
+    "previews_not_blank": true,
+    "expected_outputs_exist": true,
+    "feature_summary_available": true,
+    "geometry_measurements_available": false,
+    "geometry_measurements_error_free": true,
+    "feature_errors_absent": true
+  },
+  "review_notes": [
+    "人工或视觉模型仍需检查预览图中的主体、比例、方向、关键部件、重叠/悬空问题。",
+    "若 previews_not_blank 为 false，优先检查视图缩放、模型是否为空、SaveBMP 是否成功。",
+    "若 expected_outputs_exist 为 false，优先检查保存/导出路径和 COM 错误码。"
+  ],
+  "evaluation": {
+    "status": "warn",
+    "score": 80,
+    "issues": [
+      {
+        "code": "interference_detected",
+        "severity": "warn",
+        "message": "装配体存在干涉，体积与组件详见明细。"
+      }
+    ],
+    "recommendations": [
+      "确认是否为有意过盈，否则修复配合。"
+    ],
+    "manual_review_required": true,
+    "manual_review_reason": "规则评分只能发现明显失败，最终几何是否符合用户意图仍需查看预览图或截图。"
+  },
+  "summary_path": "D:\\DOG\\dog基础\\microduck_dog_cad\\review\\microduck_dog_v3_review_summary.md"
+}
