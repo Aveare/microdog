@@ -41,7 +41,9 @@
     <body name="base_link" pos="0 0 0.182655">
       <freejoint name="root"/>
       <inertial pos="0 0 0.005" mass="0.860" diaginertia="9.919383e-04 3.685458e-03 4.243813e-03"/>
-      <geom name="trunk_col" type="box" size="0.110 0.052 0.026" rgba="0 0 0 0"/>
+      <geom name="trunk_col" type="box" pos="0 0 0" size="0.110 0.052 0.026" rgba="0 0 0 0"/>
+      <geom name="jetson_col" type="box" pos="-0.0350 0.0000 0.0675" size="0.0500 0.0405 0.0155" rgba="0 0 0 0"/>
+      <geom name="mc01_col" type="box" pos="0.0560 0.0000 0.0326" size="0.0281 0.0200 0.0066" rgba="0 0 0 0"/>
       <geom type="mesh" mesh="chassis_plate" pos="0.000000 -0.000000 -0.026000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.16 0.18 0.21 1" contype="0" conaffinity="0"/>
       <geom type="mesh" mesh="chassis_plate" pos="0.000000 -0.000000 0.023000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.16 0.18 0.21 1" contype="0" conaffinity="0"/>
       <geom type="mesh" mesh="chassis_standoff" pos="-0.050000 0.044000 -0.023000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.75 0.77 0.80 1" contype="0" conaffinity="0"/>
@@ -57,13 +59,16 @@
       <geom type="mesh" mesh="horn_20t" pos="0.101500 0.040000 0.000000" quat="0.000000 -0.707107 0.707107 -0.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
       <body name="FL_hip" pos="0.103500 0.040000 0.000000">
         <inertial pos="-0.013500 0.035000 0" mass="0.090" diaginertia="3.111750e-05 2.550000e-05 4.311750e-05"/>
-        <joint name="FL_hip_joint" type="hinge" axis="1 0 0" range="-0.80 0.80"/>
+        <joint name="FL_hip_joint" type="hinge" axis="1 0 0" range="-0.60 0.60"/>
+        <geom name="FL_hip_col" type="box" pos="-0.023 0.028 0" size="0.026 0.026 0.015" rgba="0 0 0 0"/>
         <geom type="mesh" mesh="hip_bracket" pos="0.000000 -0.000000 0.000000" quat="0.000000 1.000000 0.000000 0.000000" rgba="0.13 0.40 0.73 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="servo_bus" pos="-0.024850 0.037000 0.000000" quat="0.000000 -0.000000 -0.000000 1.000000" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="horn_20t" pos="-0.013500 0.055000 0.000000" quat="0.000000 -0.000000 -0.000000 1.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
         <body name="FL_thigh" pos="-0.013500 0.057000 0.000000">
           <inertial pos="0 -0.010000 -0.042" mass="0.115" diaginertia="1.078125e-04 1.131696e-04 9.669583e-06"/>
-          <joint name="FL_thigh_joint" type="hinge" axis="0 1 0" range="-1.50 3.10"/>
+          <joint name="FL_thigh_joint" type="hinge" axis="0 1 0" range="-1.10 2.15"/>
+          <geom name="FL_thigh_col" type="capsule" fromto="0 0.0025 0 0 0.0025 -0.105" size="0.014" rgba="0 0 0 0"/>
+          <geom name="FL_kservo_col" type="box" pos="0 -0.0144 -0.05935" size="0.0185 0.0115 0.022" rgba="0 0 0 0"/>
           <geom type="mesh" mesh="thigh_link" pos="0.000000 0.005000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="servo_bus" pos="0.000000 -0.014400 -0.059350" quat="0.000000 -0.707107 -0.000000 0.707107" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="horn_20t" pos="0.000000 0.003600 -0.048000" quat="0.000000 -0.707107 -0.000000 0.707107" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
@@ -71,7 +76,8 @@
           <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 -0.000600 -0.105000" quat="0.000000 0.000000 0.000000 1.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
           <body name="FL_calf" pos="0.000000 0.005600 -0.105000">
             <inertial pos="0 0 -0.050" mass="0.055" diaginertia="5.251125e-05 5.251125e-05 3.960000e-06"/>
-            <joint name="FL_calf_joint" type="hinge" axis="0 1 0" range="-2.50 -0.35"/>
+            <joint name="FL_calf_joint" type="hinge" axis="0 1 0" range="-2.35 -0.35"/>
+            <geom name="FL_calf_col" type="capsule" fromto="0 0.004 0.015 0 0.004 -0.095" size="0.010" rgba="0 0 0 0"/>
             <geom type="mesh" mesh="calf_link" pos="0.000000 0.008000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.91 0.42 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="foot_pad" pos="0.000000 0.012000 -0.105000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.12 0.13 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 0.008600 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
@@ -85,13 +91,16 @@
       <geom type="mesh" mesh="horn_20t" pos="0.101500 -0.040000 0.000000" quat="0.707107 0.000000 0.000000 0.707107" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
       <body name="FR_hip" pos="0.103500 -0.040000 0.000000">
         <inertial pos="-0.013500 -0.035000 0" mass="0.090" diaginertia="3.111750e-05 2.550000e-05 4.311750e-05"/>
-        <joint name="FR_hip_joint" type="hinge" axis="1 0 0" range="-0.80 0.80"/>
+        <joint name="FR_hip_joint" type="hinge" axis="1 0 0" range="-0.60 0.60"/>
+        <geom name="FR_hip_col" type="box" pos="-0.023 -0.028 0" size="0.026 0.026 0.015" rgba="0 0 0 0"/>
         <geom type="mesh" mesh="hip_bracket" pos="0.000000 -0.000000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.13 0.40 0.73 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="servo_bus" pos="-0.024850 -0.037000 0.000000" quat="0.000000 0.000000 1.000000 -0.000000" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="horn_20t" pos="-0.013500 -0.055000 0.000000" quat="0.000000 0.000000 1.000000 -0.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
         <body name="FR_thigh" pos="-0.013500 -0.057000 0.000000">
           <inertial pos="0 0.010000 -0.042" mass="0.115" diaginertia="1.078125e-04 1.131696e-04 9.669583e-06"/>
-          <joint name="FR_thigh_joint" type="hinge" axis="0 1 0" range="-1.50 3.10"/>
+          <joint name="FR_thigh_joint" type="hinge" axis="0 1 0" range="-1.10 2.15"/>
+          <geom name="FR_thigh_col" type="capsule" fromto="0 -0.0025 0 0 -0.0025 -0.105" size="0.014" rgba="0 0 0 0"/>
+          <geom name="FR_kservo_col" type="box" pos="0 0.0144 -0.05935" size="0.0185 0.0115 0.022" rgba="0 0 0 0"/>
           <geom type="mesh" mesh="thigh_link" pos="0.000000 -0.000000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="servo_bus" pos="0.000000 0.014400 -0.059350" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="horn_20t" pos="0.000000 -0.003600 -0.048000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
@@ -99,7 +108,8 @@
           <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 0.000600 -0.105000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
           <body name="FR_calf" pos="0.000000 -0.005600 -0.105000">
             <inertial pos="0 0 -0.050" mass="0.055" diaginertia="5.251125e-05 5.251125e-05 3.960000e-06"/>
-            <joint name="FR_calf_joint" type="hinge" axis="0 1 0" range="-2.50 -0.35"/>
+            <joint name="FR_calf_joint" type="hinge" axis="0 1 0" range="-2.35 -0.35"/>
+            <geom name="FR_calf_col" type="capsule" fromto="0 -0.004 0.015 0 -0.004 -0.095" size="0.010" rgba="0 0 0 0"/>
             <geom type="mesh" mesh="calf_link" pos="0.000000 -0.000000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.91 0.42 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="foot_pad" pos="0.000000 0.004000 -0.105000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.12 0.13 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 -0.008600 0.000000" quat="0.000000 0.000000 0.000000 1.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
@@ -113,13 +123,16 @@
       <geom type="mesh" mesh="horn_20t" pos="-0.101500 0.040000 0.000000" quat="0.707107 0.000000 0.000000 -0.707107" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
       <body name="RL_hip" pos="-0.103500 0.040000 0.000000">
         <inertial pos="0.013500 0.035000 0" mass="0.090" diaginertia="3.111750e-05 2.550000e-05 4.311750e-05"/>
-        <joint name="RL_hip_joint" type="hinge" axis="1 0 0" range="-0.80 0.80"/>
+        <joint name="RL_hip_joint" type="hinge" axis="1 0 0" range="-0.60 0.60"/>
+        <geom name="RL_hip_col" type="box" pos="0.023 0.028 0" size="0.026 0.026 0.015" rgba="0 0 0 0"/>
         <geom type="mesh" mesh="hip_bracket" pos="0.000000 -0.000000 0.000000" quat="0.000000 0.000000 0.000000 1.000000" rgba="0.13 0.40 0.73 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="servo_bus" pos="0.024850 0.037000 0.000000" quat="-0.000000 1.000000 0.000000 -0.000000" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="horn_20t" pos="0.013500 0.055000 0.000000" quat="-0.000000 1.000000 0.000000 -0.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
         <body name="RL_thigh" pos="0.013500 0.057000 0.000000">
           <inertial pos="0 -0.010000 -0.042" mass="0.115" diaginertia="1.078125e-04 1.131696e-04 9.669583e-06"/>
-          <joint name="RL_thigh_joint" type="hinge" axis="0 1 0" range="-1.50 3.10"/>
+          <joint name="RL_thigh_joint" type="hinge" axis="0 1 0" range="-1.10 2.15"/>
+          <geom name="RL_thigh_col" type="capsule" fromto="0 0.0025 0 0 0.0025 -0.105" size="0.014" rgba="0 0 0 0"/>
+          <geom name="RL_kservo_col" type="box" pos="0 -0.0144 -0.05935" size="0.0185 0.0115 0.022" rgba="0 0 0 0"/>
           <geom type="mesh" mesh="thigh_link" pos="0.000000 0.005000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="servo_bus" pos="0.000000 -0.014400 -0.059350" quat="0.000000 -0.707107 -0.000000 0.707107" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="horn_20t" pos="0.000000 0.003600 -0.048000" quat="0.000000 -0.707107 -0.000000 0.707107" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
@@ -127,7 +140,8 @@
           <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 -0.000600 -0.105000" quat="0.000000 0.000000 0.000000 1.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
           <body name="RL_calf" pos="0.000000 0.005600 -0.105000">
             <inertial pos="0 0 -0.050" mass="0.055" diaginertia="5.251125e-05 5.251125e-05 3.960000e-06"/>
-            <joint name="RL_calf_joint" type="hinge" axis="0 1 0" range="-2.50 -0.35"/>
+            <joint name="RL_calf_joint" type="hinge" axis="0 1 0" range="-2.35 -0.35"/>
+            <geom name="RL_calf_col" type="capsule" fromto="0 0.004 0.015 0 0.004 -0.095" size="0.010" rgba="0 0 0 0"/>
             <geom type="mesh" mesh="calf_link" pos="0.000000 0.008000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.91 0.42 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="foot_pad" pos="0.000000 0.012000 -0.105000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.12 0.13 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 0.008600 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
@@ -141,13 +155,16 @@
       <geom type="mesh" mesh="horn_20t" pos="-0.101500 -0.040000 0.000000" quat="0.000000 0.707107 0.707107 -0.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
       <body name="RR_hip" pos="-0.103500 -0.040000 0.000000">
         <inertial pos="0.013500 -0.035000 0" mass="0.090" diaginertia="3.111750e-05 2.550000e-05 4.311750e-05"/>
-        <joint name="RR_hip_joint" type="hinge" axis="1 0 0" range="-0.80 0.80"/>
+        <joint name="RR_hip_joint" type="hinge" axis="1 0 0" range="-0.60 0.60"/>
+        <geom name="RR_hip_col" type="box" pos="0.023 -0.028 0" size="0.026 0.026 0.015" rgba="0 0 0 0"/>
         <geom type="mesh" mesh="hip_bracket" pos="0.000000 -0.000000 0.000000" quat="0.000000 0.000000 1.000000 0.000000" rgba="0.13 0.40 0.73 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="servo_bus" pos="0.024850 -0.037000 0.000000" quat="1.000000 -0.000000 0.000000 0.000000" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="horn_20t" pos="0.013500 -0.055000 0.000000" quat="1.000000 -0.000000 0.000000 0.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
         <body name="RR_thigh" pos="0.013500 -0.057000 0.000000">
           <inertial pos="0 0.010000 -0.042" mass="0.115" diaginertia="1.078125e-04 1.131696e-04 9.669583e-06"/>
-          <joint name="RR_thigh_joint" type="hinge" axis="0 1 0" range="-1.50 3.10"/>
+          <joint name="RR_thigh_joint" type="hinge" axis="0 1 0" range="-1.10 2.15"/>
+          <geom name="RR_thigh_col" type="capsule" fromto="0 -0.0025 0 0 -0.0025 -0.105" size="0.014" rgba="0 0 0 0"/>
+          <geom name="RR_kservo_col" type="box" pos="0 0.0144 -0.05935" size="0.0185 0.0115 0.022" rgba="0 0 0 0"/>
           <geom type="mesh" mesh="thigh_link" pos="0.000000 -0.000000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="servo_bus" pos="0.000000 0.014400 -0.059350" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.74 0.76 0.82 1" contype="0" conaffinity="0"/>
           <geom type="mesh" mesh="horn_20t" pos="0.000000 -0.003600 -0.048000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.85 0.87 0.90 1" contype="0" conaffinity="0"/>
@@ -155,7 +172,8 @@
           <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 0.000600 -0.105000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
           <body name="RR_calf" pos="0.000000 -0.005600 -0.105000">
             <inertial pos="0 0 -0.050" mass="0.055" diaginertia="5.251125e-05 5.251125e-05 3.960000e-06"/>
-            <joint name="RR_calf_joint" type="hinge" axis="0 1 0" range="-2.50 -0.35"/>
+            <joint name="RR_calf_joint" type="hinge" axis="0 1 0" range="-2.35 -0.35"/>
+            <geom name="RR_calf_col" type="capsule" fromto="0 -0.004 0.015 0 -0.004 -0.095" size="0.010" rgba="0 0 0 0"/>
             <geom type="mesh" mesh="calf_link" pos="0.000000 -0.000000 0.000000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.91 0.42 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="foot_pad" pos="0.000000 0.004000 -0.105000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.12 0.13 0.14 1" contype="0" conaffinity="0"/>
             <geom type="mesh" mesh="bearing_f688zz" pos="0.000000 -0.008600 0.000000" quat="0.000000 0.000000 0.000000 1.000000" rgba="0.78 0.82 0.85 1" contype="0" conaffinity="0"/>
@@ -167,18 +185,18 @@
     </body>
   </worldbody>
   <actuator>
-    <position name="FL_hip_act" joint="FL_hip_joint" ctrlrange="-0.80 0.80"/>
-    <position name="FL_thigh_act" joint="FL_thigh_joint" ctrlrange="-1.50 3.10"/>
-    <position name="FL_calf_act" joint="FL_calf_joint" ctrlrange="-2.50 -0.35"/>
-    <position name="FR_hip_act" joint="FR_hip_joint" ctrlrange="-0.80 0.80"/>
-    <position name="FR_thigh_act" joint="FR_thigh_joint" ctrlrange="-1.50 3.10"/>
-    <position name="FR_calf_act" joint="FR_calf_joint" ctrlrange="-2.50 -0.35"/>
-    <position name="RL_hip_act" joint="RL_hip_joint" ctrlrange="-0.80 0.80"/>
-    <position name="RL_thigh_act" joint="RL_thigh_joint" ctrlrange="-1.50 3.10"/>
-    <position name="RL_calf_act" joint="RL_calf_joint" ctrlrange="-2.50 -0.35"/>
-    <position name="RR_hip_act" joint="RR_hip_joint" ctrlrange="-0.80 0.80"/>
-    <position name="RR_thigh_act" joint="RR_thigh_joint" ctrlrange="-1.50 3.10"/>
-    <position name="RR_calf_act" joint="RR_calf_joint" ctrlrange="-2.50 -0.35"/>
+    <position name="FL_hip_act" joint="FL_hip_joint" ctrlrange="-0.60 0.60"/>
+    <position name="FL_thigh_act" joint="FL_thigh_joint" ctrlrange="-1.10 2.15"/>
+    <position name="FL_calf_act" joint="FL_calf_joint" ctrlrange="-2.35 -0.35"/>
+    <position name="FR_hip_act" joint="FR_hip_joint" ctrlrange="-0.60 0.60"/>
+    <position name="FR_thigh_act" joint="FR_thigh_joint" ctrlrange="-1.10 2.15"/>
+    <position name="FR_calf_act" joint="FR_calf_joint" ctrlrange="-2.35 -0.35"/>
+    <position name="RL_hip_act" joint="RL_hip_joint" ctrlrange="-0.60 0.60"/>
+    <position name="RL_thigh_act" joint="RL_thigh_joint" ctrlrange="-1.10 2.15"/>
+    <position name="RL_calf_act" joint="RL_calf_joint" ctrlrange="-2.35 -0.35"/>
+    <position name="RR_hip_act" joint="RR_hip_joint" ctrlrange="-0.60 0.60"/>
+    <position name="RR_thigh_act" joint="RR_thigh_joint" ctrlrange="-1.10 2.15"/>
+    <position name="RR_calf_act" joint="RR_calf_joint" ctrlrange="-2.35 -0.35"/>
   </actuator>
   <sensor>
     <gyro name="imu_gyro" site="imu_site"/>

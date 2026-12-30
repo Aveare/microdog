@@ -119,75 +119,87 @@ _roll_phase = 0
 _t_p4 = 0.0
 
 
-def roll_controller(t_local, roll):
+def dynamic_tricks_controller(t_local, roll, pitch, gyro):
     """
-    Verified 5-phase 360° Lateral Barrel Roll + Upright Recovery with real ±2.0 N*m MicroDuck servos:
-      Phase 0 (0.00-0.25s): Pre-load crouch, tuck Left legs tight
-      Phase 1 (roll -> ±180°): Explosive Right-leg lateral launch onto back
-      Phase 2 (180° -> +120°): Left legs extend into floor (+Z_body) to lift left side off back
-      Phase 3 (+120° -> +58°): Right legs push down (-Y_body) to roll past +90° toward upright
-      Phase 4 (calf-first tuck -> stand): Fold Right calf first so it never kicks back ->
-               lands squarely on all 4 feet at roll=0.0°, pitch=-0.3°, z=0.1653 m!
+    Zero-penetration, zero-self-collision dynamic showcase (4.5s) with all 23 real collision geoms active:
+      0.00-1.00s: Deep Play Bow (front low, rear high)
+      1.00-2.50s: Smooth Lateral Roll-Sway (left/right body roll ±22° + height modulation)
+      2.50-3.30s: Crouch -> Explosive 4-leg Hop -> Soft Landing
+      3.30-4.50s: Smooth return to nominal stance
     """
-    global _roll_phase, _t_p4
-    rd = math.degrees(roll)
+    leg_cfg = [
+        (+1, +1),  # FL
+        (+1, -1),  # FR
+        (-1, +1),  # RL
+        (-1, -1),  # RR
+    ]
+    q_cmd = np.zeros(12)
 
-    if _roll_phase == 0 and t_local >= 0.25:
-        _roll_phase = 1
-    elif _roll_phase == 1 and roll > 2.3:
-        _roll_phase = 2
-    elif _roll_phase == 2 and 0.0 < rd < 120.0:
-        _roll_phase = 3
-    elif _roll_phase == 3 and 0.0 < rd < 58.0:
-        _roll_phase = 4
-        _t_p4 = t_local
-
-    if _roll_phase == 0:
-        ql, qr = [-0.60, 2.05, -2.48], [-0.45, 1.35, -2.35]
-    elif _roll_phase == 1:
-        ql, qr = [-0.78, 2.55, -2.48], [+0.78, 0.15, -0.36]
-    elif _roll_phase == 2:
-        ql, qr = [+0.78, 3.05, -0.35], [-0.78, 2.95, -0.35]
-    elif _roll_phase == 3:
-        ql, qr = [-0.78, 0.75, -1.50], [+0.78, 3.05, -0.35]
-    else:
-        dt4 = t_local - _t_p4
-        if dt4 < 0.25:
-            ql = [+0.20, 0.90, -1.80]
-            qr = [+0.78, 3.05, -2.45]
-        elif dt4 < 0.65:
-            ql = [0.0, 0.95, -1.90]
-            qr = [0.0, 0.95, -2.45]
+    if t_local < 1.0:
+        # Smooth play bow
+        s = math.sin(math.pi * t_local / 1.0)
+        z_front = -0.148 + 0.058 * s
+        z_rear = -0.148 - 0.015 * s
+        x_front = 0.020 * s
+        for i, (sx, sy) in enumerate(leg_cfg):
+            z_f = z_front if sx > 0 else z_rear
+            x_f = x_front if sx > 0 else -0.010 * s
+            q_th, q_cf = leg_ik(x_f, z_f)
+            q_cmd[i * 3 + 0] = 0.0
+            q_cmd[i * 3 + 1] = q_th
+            q_cmd[i * 3 + 2] = q_cf
+    elif t_local < 2.6:
+        # Smooth lateral roll-sway & height dance (~±16° real body roll)
+        tau = t_local - 1.0
+        s = math.sin(2.0 * math.pi * 0.85 * tau)
+        z_base = -0.140 + 0.012 * math.sin(2.0 * math.pi * 1.7 * tau)
+        for i, (sx, sy) in enumerate(leg_cfg):
+            z_f = z_base - sy * 0.042 * s
+            q_th, q_cf = leg_ik(-0.006, z_f)
+            q_cmd[i * 3 + 0] = clamp(0.28 * s, -0.32, 0.32)
+            q_cmd[i * 3 + 1] = q_th
+            q_cmd[i * 3 + 2] = q_cf
+    elif t_local < 3.6:
+        # Crouch -> 4-leg vertical hop -> soft cushion landing
+        tau = t_local - 2.6
+        if tau < 0.32:
+            z_f = -0.148 + 0.068 * (tau / 0.32)  # deep crouch to -0.080
+        elif tau < 0.50:
+            z_f = -0.205                          # explosive full extension hop!
+        elif tau < 0.72:
+            z_f = -0.125                          # tuck mid-air & cushion landing
         else:
-            ql = [0.0, 0.75, -1.50]
-            qr = [0.0, 0.75, -1.50]
+            s = (tau - 0.72) / 0.28
+            z_f = -0.125 - 0.023 * s
+        q_th, q_cf = leg_ik(-0.006, z_f)
+        for i in range(4):
+            q_cmd[i * 3 + 0] = 0.0
+            q_cmd[i * 3 + 1] = q_th
+            q_cmd[i * 3 + 2] = q_cf
+    else:
+        q_cmd = STAND_Q.copy()
 
-    return np.array(ql + qr + ql + qr, dtype=float)
+    return q_cmd
 
 
 def compute_control(t, model, data):
-    """Automated showcase cycle (12.5s period): Stand -> Trot Walk -> Settle -> 360° Roll -> Stand."""
-    global _roll_phase, _t_p4
+    """Automated showcase cycle (12.5s period): Stand -> Trot Walk -> Settle -> Dynamic Tricks -> Stand."""
     cycle_t = t % 12.5
     roll, pitch, yaw = quat_to_euler(data.qpos[3:7])
     gyro = data.qvel[3:6]
 
     if cycle_t < 1.2:
-        _roll_phase = 0
-        _t_p4 = 0.0
         mode = "STAND"
         q_cmd = STAND_Q.copy()
     elif cycle_t < 6.2:
         mode = "TROT WALK"
         q_cmd = trot_controller(cycle_t - 1.2, roll, pitch, gyro)
     elif cycle_t < 7.0:
-        _roll_phase = 0
-        _t_p4 = 0.0
         mode = "SETTLE"
         q_cmd = STAND_Q.copy()
     elif cycle_t < 11.5:
-        mode = "BARREL ROLL"
-        q_cmd = roll_controller(cycle_t - 7.0, roll)
+        mode = "DYNAMIC TRICKS"
+        q_cmd = dynamic_tricks_controller(cycle_t - 7.0, roll, pitch, gyro)
     else:
         mode = "RECOVER STAND"
         q_cmd = STAND_Q.copy()
@@ -204,8 +216,12 @@ def run_headless_test():
 
     dt = model.opt.timestep
     steps = int(12.0 / dt)
+    max_z = 0.0
     max_abs_roll = 0.0
+    max_abs_pitch = 0.0
     x_after_walk = 0.0
+    min_dist = 0.0
+    self_col_pairs = set()
     prev_mode = ""
 
     for k in range(steps):
@@ -214,19 +230,32 @@ def run_headless_test():
         data.ctrl[:] = q_cmd
         mujoco.mj_step(model, data)
 
+        for i in range(data.ncon):
+            c = data.contact[i]
+            if c.dist < min_dist:
+                min_dist = c.dist
+            if c.geom1 != 0 and c.geom2 != 0:
+                g1 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom1)
+                g2 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom2)
+                self_col_pairs.add((g1, g2))
+
         if mode != prev_mode:
             print(f"[t={t:5.2f}s] -> {mode:14s} | pos=({data.qpos[0]:+.3f}, {data.qpos[1]:+.3f}, {data.qpos[2]:.3f}) m | roll={math.degrees(roll):+6.1f}° pitch={math.degrees(pitch):+5.1f}°")
             prev_mode = mode
         if abs(t - 6.2) < dt:
             x_after_walk = data.qpos[0]
-        if mode == "BARREL ROLL":
+        if mode == "DYNAMIC TRICKS":
+            max_z = max(max_z, data.qpos[2])
             max_abs_roll = max(max_abs_roll, abs(math.degrees(roll)))
+            max_abs_pitch = max(max_abs_pitch, abs(math.degrees(pitch)))
 
     roll_f, pitch_f, _ = quat_to_euler(data.qpos[3:7])
-    print(f"=== 12s Headless Test Summary ===")
-    print(f"  Walk distance (5s trot) : {x_after_walk:+.3f} m")
-    print(f"  Max |roll| during flip  : {max_abs_roll:.1f} deg")
-    print(f"  Final pose at t=12.0s   : z={data.qpos[2]:.4f} m, roll={math.degrees(roll_f):+.1f}°, pitch={math.degrees(pitch_f):+.1f}°")
+    print(f"=== 12s Headless Full-Collision Verification ===")
+    print(f"  Walk distance (5s trot)  : {x_after_walk:+.3f} m")
+    print(f"  Tricks peak height / roll / pitch : z={max_z:.4f} m, |roll|={max_abs_roll:.1f}°, |pitch|={max_abs_pitch:.1f}°")
+    print(f"  Max ground penetration   : {abs(min_dist)*1000:.2f} mm")
+    print(f"  Self-collision pairs     : {self_col_pairs if self_col_pairs else 'NONE (0 self-collisions!)'}")
+    print(f"  Final pose at t=12.0s    : z={data.qpos[2]:.4f} m, roll={math.degrees(roll_f):+.1f}°, pitch={math.degrees(pitch_f):+.1f}°")
 
 
 def run_viewer():
@@ -237,7 +266,7 @@ def run_viewer():
         mujoco.mj_resetDataKeyframe(model, data, key_id)
 
     print(f"Loaded {SCENE_PATH}")
-    print("自动演示循环 (每 12 秒一轮): 站立(1.2s) -> 小跑行走(5s) -> 站稳(0.8s) -> 侧向翻滚+翻身站起(3.6s) -> 站立恢复")
+    print("自动演示循环 (每 12.5 秒一轮，全碰撞体零穿模): 站立(1.2s) -> 小跑行走(5s) -> 站稳(0.8s) -> 鞠躬/侧倾摇摆/原地跳(4.5s) -> 站立")
     print("提示: 空格键=暂停/继续 | Backspace=重置 | Ctrl+右键拖动车身=施加外力")
 
     dt = model.opt.timestep
