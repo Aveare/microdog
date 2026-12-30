@@ -121,11 +121,11 @@ _t_p4 = 0.0
 
 def dynamic_tricks_controller(t_local, roll, pitch, gyro):
     """
-    Zero-penetration, zero-self-collision dynamic showcase (4.5s) with all 23 real collision geoms active:
-      0.00-1.00s: Deep Play Bow (front low, rear high)
-      1.00-2.50s: Smooth Lateral Roll-Sway (left/right body roll ±22° + height modulation)
-      2.50-3.30s: Crouch -> Explosive 4-leg Hop -> Soft Landing
-      3.30-4.50s: Smooth return to nominal stance
+    Zero-penetration, zero-self-collision dynamic showcase (5.2s) with all 23 real collision geoms active:
+      0.00-2.75s: Sit up on rear legs (-29° pitch) & wave front-right paw high in the air (up to 24 cm)!
+      2.75-4.15s: Smooth Lateral Roll-Sway (left/right body roll + height modulation)
+      4.15-5.05s: Crouch -> Balanced 4-leg Hop -> Soft Landing
+      5.05-5.50s: Smooth return to nominal stance
     """
     leg_cfg = [
         (+1, +1),  # FL
@@ -135,22 +135,44 @@ def dynamic_tricks_controller(t_local, roll, pitch, gyro):
     ]
     q_cmd = np.zeros(12)
 
-    if t_local < 1.0:
-        # Smooth play bow
-        s = math.sin(math.pi * t_local / 1.0)
-        z_front = -0.148 + 0.058 * s
-        z_rear = -0.148 - 0.015 * s
-        x_front = 0.020 * s
-        for i, (sx, sy) in enumerate(leg_cfg):
-            z_f = z_front if sx > 0 else z_rear
-            x_f = x_front if sx > 0 else -0.010 * s
-            q_th, q_cf = leg_ik(x_f, z_f)
-            q_cmd[i * 3 + 0] = 0.0
-            q_cmd[i * 3 + 1] = q_th
-            q_cmd[i * 3 + 2] = q_cf
-    elif t_local < 2.6:
-        # Smooth lateral roll-sway & height dance (~±16° real body roll)
-        tau = t_local - 1.0
+    if t_local < 0.55:
+        # Phase 1: Sit down on rear legs, shift weight onto RL-RR-FL triangle
+        s = t_local / 0.55
+        th_r, cf_r = leg_ik(-0.015, -0.148 + 0.078 * s)
+        th_fl, cf_fl = leg_ik(-0.010, -0.148 - 0.024 * s)
+        th_fr, cf_fr = leg_ik(0.010 * s, -0.148 + 0.020 * s)
+        q_cmd[0:3]  = [-0.14 * s, th_fl, cf_fl]
+        q_cmd[3:6]  = [ 0.0,      th_fr, cf_fr]
+        q_cmd[6:9]  = [ 0.06 * s, th_r,  cf_r]
+        q_cmd[9:12] = [-0.06 * s, th_r,  cf_r]
+    elif t_local < 2.15:
+        # Phase 2: Lift front-right paw high and wave hello!
+        tau = t_local - 0.55
+        blend = min(1.0, tau / 0.25)
+        th_r, cf_r = leg_ik(-0.015, -0.070)
+        th_fl, cf_fl = leg_ik(-0.010, -0.172)
+        wave = math.sin(2.0 * math.pi * 2.4 * max(0.0, tau - 0.15))
+        q_cmd[0:3]  = [-0.14, th_fl, cf_fl]
+        q_cmd[3:6]  = [
+            (-0.10 + 0.22 * wave) * blend,
+            -0.75 * blend + 0.75 * (1.0 - blend),
+            (-0.95 + 0.45 * wave) * blend - 1.50 * (1.0 - blend),
+        ]
+        q_cmd[6:9]  = [ 0.06, th_r, cf_r]
+        q_cmd[9:12] = [-0.06, th_r, cf_r]
+    elif t_local < 2.75:
+        # Phase 3: Smoothly lower paw and return to 4-leg stance
+        s = (t_local - 2.15) / 0.60
+        th_r, cf_r = leg_ik(-0.015 * (1.0 - s), -0.070 - 0.078 * s)
+        th_fl, cf_fl = leg_ik(-0.010 * (1.0 - s), -0.172 + 0.024 * s)
+        th_fr, cf_fr = leg_ik(0.0, -0.148)
+        q_cmd[0:3]  = [-0.14 * (1.0 - s), th_fl, cf_fl]
+        q_cmd[3:6]  = [0.0, -0.75 * (1.0 - s) + th_fr * s, -0.95 * (1.0 - s) + cf_fr * s]
+        q_cmd[6:9]  = [ 0.06 * (1.0 - s), th_r, cf_r]
+        q_cmd[9:12] = [-0.06 * (1.0 - s), th_r, cf_r]
+    elif t_local < 4.15:
+        # Smooth lateral roll-sway & height dance
+        tau = t_local - 2.75
         s = math.sin(2.0 * math.pi * 0.85 * tau)
         z_base = -0.140 + 0.012 * math.sin(2.0 * math.pi * 1.7 * tau)
         for i, (sx, sy) in enumerate(leg_cfg):
@@ -159,17 +181,17 @@ def dynamic_tricks_controller(t_local, roll, pitch, gyro):
             q_cmd[i * 3 + 0] = clamp(0.28 * s, -0.32, 0.32)
             q_cmd[i * 3 + 1] = q_th
             q_cmd[i * 3 + 2] = q_cf
-    elif t_local < 3.6:
+    elif t_local < 5.05:
         # Crouch -> 4-leg vertical hop -> soft cushion landing (CoM-centered x_f=-0.018)
-        tau = t_local - 2.6
-        if tau < 0.35:
-            z_f = -0.148 + 0.052 * (tau / 0.35)  # smooth crouch to -0.096
-        elif tau < 0.50:
-            z_f = -0.195                          # balanced 4-leg hop
-        elif tau < 0.72:
-            z_f = -0.135                          # soft cushion landing
+        tau = t_local - 4.15
+        if tau < 0.32:
+            z_f = -0.148 + 0.052 * (tau / 0.32)
+        elif tau < 0.47:
+            z_f = -0.195
+        elif tau < 0.68:
+            z_f = -0.135
         else:
-            s = (tau - 0.72) / 0.28
+            s = (tau - 0.68) / 0.22
             z_f = -0.135 - 0.013 * s
         q_th, q_cf = leg_ik(-0.018, z_f)
         for i in range(4):
@@ -183,8 +205,8 @@ def dynamic_tricks_controller(t_local, roll, pitch, gyro):
 
 
 def compute_control(t, model, data):
-    """Automated showcase cycle (12.5s period): Stand -> Trot Walk -> Settle -> Dynamic Tricks -> Stand."""
-    cycle_t = t % 12.5
+    """Automated showcase cycle (13.5s period): Stand -> Trot Walk -> Settle -> Sit&Wave/Sway/Hop -> Stand."""
+    cycle_t = t % 13.5
     roll, pitch, yaw = quat_to_euler(data.qpos[3:7])
     gyro = data.qvel[3:6]
 
@@ -197,7 +219,7 @@ def compute_control(t, model, data):
     elif cycle_t < 7.0:
         mode = "SETTLE"
         q_cmd = STAND_Q.copy()
-    elif cycle_t < 11.5:
+    elif cycle_t < 12.5:
         mode = "DYNAMIC TRICKS"
         q_cmd = dynamic_tricks_controller(cycle_t - 7.0, roll, pitch, gyro)
     else:
@@ -215,7 +237,7 @@ def run_headless_test():
         mujoco.mj_resetDataKeyframe(model, data, key_id)
 
     dt = model.opt.timestep
-    steps = int(12.0 / dt)
+    steps = int(13.2 / dt)
     max_z = 0.0
     max_abs_roll = 0.0
     max_abs_pitch = 0.0
@@ -250,12 +272,12 @@ def run_headless_test():
             max_abs_pitch = max(max_abs_pitch, abs(math.degrees(pitch)))
 
     roll_f, pitch_f, _ = quat_to_euler(data.qpos[3:7])
-    print(f"=== 12s Headless Full-Collision Verification ===")
+    print(f"=== 13.2s Headless Full-Collision Verification ===")
     print(f"  Walk distance (5s trot)  : {x_after_walk:+.3f} m")
     print(f"  Tricks peak height / roll / pitch : z={max_z:.4f} m, |roll|={max_abs_roll:.1f}°, |pitch|={max_abs_pitch:.1f}°")
     print(f"  Max ground penetration   : {abs(min_dist)*1000:.2f} mm")
     print(f"  Self-collision pairs     : {self_col_pairs if self_col_pairs else 'NONE (0 self-collisions!)'}")
-    print(f"  Final pose at t=12.0s    : z={data.qpos[2]:.4f} m, roll={math.degrees(roll_f):+.1f}°, pitch={math.degrees(pitch_f):+.1f}°")
+    print(f"  Final pose at t=13.2s    : z={data.qpos[2]:.4f} m, roll={math.degrees(roll_f):+.1f}°, pitch={math.degrees(pitch_f):+.1f}°")
 
 
 def run_viewer():
@@ -266,7 +288,7 @@ def run_viewer():
         mujoco.mj_resetDataKeyframe(model, data, key_id)
 
     print(f"Loaded {SCENE_PATH}")
-    print("自动演示循环 (每 12.5 秒一轮，全碰撞体零穿模): 站立(1.2s) -> 小跑行走(5s) -> 站稳(0.8s) -> 鞠躬/侧倾摇摆/原地跳(4.5s) -> 站立")
+    print("自动演示循环 (每 13.5 秒一轮，全碰撞体零穿模): 站立(1.2s) -> 小跑行走(5s) -> 站稳(0.8s) -> 坐起招手/侧倾摇摆/原地跳(5.5s) -> 站立")
     print("提示: 空格键=暂停/继续 | Backspace=重置 | Ctrl+右键拖动车身=施加外力")
 
     dt = model.opt.timestep

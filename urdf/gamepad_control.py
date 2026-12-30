@@ -22,7 +22,7 @@ MicroDuck v5 12-DOF Quadruped — 飞智冰原狼2 (XInput / DirectInput) 手柄
     十字键 左/右   : 车身左倾 / 右倾 (Roll)
     RT 扳机        : 加速冲刺 (最高 1.4x 步幅与步频)
     LT 扳机        : 精细慢速模式 (0.5x 速度)
-    A 键           : 零穿模动态特技 (鞠躬 / 侧倾摇摆 / 原地跳)
+    A 键           : 坐起来摆动前腿招手 (零穿模)
     B 键           : 一键趴下 / 站起切换
     X 键           : 姿态归中 (高度/俯仰/滚转复位)
     Y / Start 键   : 重置狗子到初始站立状态
@@ -294,50 +294,44 @@ class QuadrupedController:
         self.roll_t_p4 = 0.0
 
     def _compute_roll(self, t_local, roll):
-        """Zero-penetration, zero-self-collision dynamic trick (Play Bow -> Roll Sway -> Hop -> Stand)."""
-        leg_cfg = [(+1, +1), (+1, -1), (-1, +1), (-1, -1)]
+        """Zero-penetration, zero-self-collision Sit-Up & Wave Front-Right Paw!"""
         q_cmd = np.zeros(12)
 
-        if t_local < 1.0:
-            s = math.sin(math.pi * t_local / 1.0)
-            z_front = -0.148 + 0.058 * s
-            z_rear = -0.148 - 0.015 * s
-            for i, (sx, sy) in enumerate(leg_cfg):
-                z_f = z_front if sx > 0 else z_rear
-                x_f = 0.020 * s if sx > 0 else -0.010 * s
-                q_th, q_cf = leg_ik(x_f, z_f)
-                q_cmd[i * 3 + 0] = 0.0
-                q_cmd[i * 3 + 1] = q_th
-                q_cmd[i * 3 + 2] = q_cf
-        elif t_local < 2.6:
-            tau = t_local - 1.0
-            s = math.sin(2.0 * math.pi * 0.85 * tau)
-            z_base = -0.140 + 0.012 * math.sin(2.0 * math.pi * 1.7 * tau)
-            for i, (sx, sy) in enumerate(leg_cfg):
-                z_f = z_base - sy * 0.042 * s
-                q_th, q_cf = leg_ik(-0.006, z_f)
-                q_cmd[i * 3 + 0] = clamp(0.28 * s, -0.32, 0.32)
-                q_cmd[i * 3 + 1] = q_th
-                q_cmd[i * 3 + 2] = q_cf
-        elif t_local < 3.6:
-            tau = t_local - 2.6
-            if tau < 0.35:
-                z_f = -0.148 + 0.052 * (tau / 0.35)
-            elif tau < 0.50:
-                z_f = -0.195
-            elif tau < 0.72:
-                z_f = -0.135
-            else:
-                s = (tau - 0.72) / 0.28
-                z_f = -0.135 - 0.013 * s
-            q_th, q_cf = leg_ik(-0.018, z_f)
-            for i in range(4):
-                q_cmd[i * 3 + 0] = 0.0
-                q_cmd[i * 3 + 1] = q_th
-                q_cmd[i * 3 + 2] = q_cf
+        if t_local < 0.55:
+            s = t_local / 0.55
+            th_r, cf_r = leg_ik(-0.015, -0.148 + 0.078 * s)
+            th_fl, cf_fl = leg_ik(-0.010, -0.148 - 0.024 * s)
+            th_fr, cf_fr = leg_ik(0.010 * s, -0.148 + 0.020 * s)
+            q_cmd[0:3]  = [-0.14 * s, th_fl, cf_fl]
+            q_cmd[3:6]  = [ 0.0,      th_fr, cf_fr]
+            q_cmd[6:9]  = [ 0.06 * s, th_r,  cf_r]
+            q_cmd[9:12] = [-0.06 * s, th_r,  cf_r]
+        elif t_local < 2.15:
+            tau = t_local - 0.55
+            blend = min(1.0, tau / 0.25)
+            th_r, cf_r = leg_ik(-0.015, -0.070)
+            th_fl, cf_fl = leg_ik(-0.010, -0.172)
+            wave = math.sin(2.0 * math.pi * 2.4 * max(0.0, tau - 0.15))
+            q_cmd[0:3]  = [-0.14, th_fl, cf_fl]
+            q_cmd[3:6]  = [
+                (-0.10 + 0.22 * wave) * blend,
+                -0.75 * blend + 0.75 * (1.0 - blend),
+                (-0.95 + 0.45 * wave) * blend - 1.50 * (1.0 - blend),
+            ]
+            q_cmd[6:9]  = [ 0.06, th_r, cf_r]
+            q_cmd[9:12] = [-0.06, th_r, cf_r]
+        elif t_local < 2.75:
+            s = (t_local - 2.15) / 0.60
+            th_r, cf_r = leg_ik(-0.015 * (1.0 - s), -0.070 - 0.078 * s)
+            th_fl, cf_fl = leg_ik(-0.010 * (1.0 - s), -0.172 + 0.024 * s)
+            th_fr, cf_fr = leg_ik(0.0, -0.148)
+            q_cmd[0:3]  = [-0.14 * (1.0 - s), th_fl, cf_fl]
+            q_cmd[3:6]  = [0.0, -0.75 * (1.0 - s) + th_fr * s, -0.95 * (1.0 - s) + cf_fr * s]
+            q_cmd[6:9]  = [ 0.06 * (1.0 - s), th_r, cf_r]
+            q_cmd[9:12] = [-0.06 * (1.0 - s), th_r, cf_r]
         else:
             q_cmd = STAND_Q.copy()
-            if t_local >= 4.2:
+            if t_local >= 3.1:
                 self.mode = "STAND"
         return q_cmd
 
@@ -535,7 +529,7 @@ def run_headless_test():
     sim_segment("TURN_R", 2.5, rx=1.0)
     sim_segment("STRAFE_R", 2.5, lx=1.0)
     sim_segment("SETTLE", 1.0)
-    sim_segment("TRICK(A)", 4.4, trigger_roll=True)
+    sim_segment("WAVE(A)", 3.3, trigger_roll=True)
     print(f"Max ground penetration: {abs(min_dist)*1000:.2f} mm | Self-collisions: {self_col_pairs if self_col_pairs else 'NONE (0!)'}")
 
 
@@ -558,7 +552,7 @@ def run_viewer():
 
     print(f"已加载场景: {SCENE_PATH}")
     print("键位: 左摇杆=前后/横移 | 右摇杆=转向/俯仰 | 十字键=身高/滚转 | RT=加速 LT=慢速")
-    print("      A=动态特技(鞠躬/摇摆/跳) | B=趴下/站起 | X=姿态归中 | Y/Start=重置狗子 | LB/RB=步频档位")
+    print("      A=坐起招手 | B=趴下/站起 | X=姿态归中 | Y/Start=重置狗子 | LB/RB=步频档位")
 
     dt = model.opt.timestep
     was_connected = False
