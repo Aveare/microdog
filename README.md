@@ -9,7 +9,7 @@
 - `dog基础/舵机模型/` — `servo_bus.SLDPRT`、`20T舵盘.SLDPRT`、`舵机+舵盘.SLDASM`
 - `dog基础/主控板/` — 达妙 `mc01-v2_0.stp`
 - `dog基础/算力nano/` — Jetson Nano 4GB 实测 CAD 模型
-- `urdf/` — 12-DOF URDF 模型（`microduck_dog_v5.urdf`）、MuJoCo 场景（`microduck_dog_v5_scene.xml`）、米制 ROS/MuJoCo 网格（`meshes_ros/`）及一键预览脚本（`view_mujoco.py`）
+- `urdf/` — 12-DOF URDF 模型（`microduck_dog_v5.urdf`）、MuJoCo 全碰撞体场景（`microduck_dog_v5_scene.xml`）、米制 ROS/MuJoCo 网格（`meshes_ros/`）、基础预览脚本（`view_mujoco.py`）、自动行走特技演示（`demo_walk_roll.py`）及 **飞智冰原狼2 / Xbox 手柄实时控制脚本（`gamepad_control.py`）**
 - `优必选舵机/` — MicroDuck 舵机魔改固件（SAMD10 v8.04 / ATmega8）、上位机与使用说明书
 - `DMMC01V2/` — 达妙 DM-MC-Board01-V2.0 开发板使用说明书
 - `AT9s PRO遥控器/` — 乐迪 AT9S Pro 遥控器说明书
@@ -19,7 +19,9 @@
 
 ```bash
 pip install mujoco
-python urdf/view_mujoco.py
+python urdf/view_mujoco.py         # 静态站立与手动滑条预览
+python urdf/demo_walk_roll.py      # 自动小跑行走 + 零穿模动态特技循环
+python urdf/gamepad_control.py     # 飞智冰原狼2 / Xbox 手柄实时控制 (支持 --check / --test)
 ```
 
 - 空格键：暂停/继续仿真
