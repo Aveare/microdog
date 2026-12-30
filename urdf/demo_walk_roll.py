@@ -160,18 +160,18 @@ def dynamic_tricks_controller(t_local, roll, pitch, gyro):
             q_cmd[i * 3 + 1] = q_th
             q_cmd[i * 3 + 2] = q_cf
     elif t_local < 3.6:
-        # Crouch -> 4-leg vertical hop -> soft cushion landing
+        # Crouch -> 4-leg vertical hop -> soft cushion landing (CoM-centered x_f=-0.018)
         tau = t_local - 2.6
-        if tau < 0.32:
-            z_f = -0.148 + 0.068 * (tau / 0.32)  # deep crouch to -0.080
+        if tau < 0.35:
+            z_f = -0.148 + 0.052 * (tau / 0.35)  # smooth crouch to -0.096
         elif tau < 0.50:
-            z_f = -0.205                          # explosive full extension hop!
+            z_f = -0.195                          # balanced 4-leg hop
         elif tau < 0.72:
-            z_f = -0.125                          # tuck mid-air & cushion landing
+            z_f = -0.135                          # soft cushion landing
         else:
             s = (tau - 0.72) / 0.28
-            z_f = -0.125 - 0.023 * s
-        q_th, q_cf = leg_ik(-0.006, z_f)
+            z_f = -0.135 - 0.013 * s
+        q_th, q_cf = leg_ik(-0.018, z_f)
         for i in range(4):
             q_cmd[i * 3 + 0] = 0.0
             q_cmd[i * 3 + 1] = q_th
